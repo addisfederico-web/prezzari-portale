@@ -31,6 +31,7 @@ STATO = DATI / "stato.json"
 FONTI = BASE / "fonti.json"
 OGGI = date.today()
 MAX_BYTES = 400 * 1024 * 1024
+VERSIONE_LETTORE = 4  # si alza quando cambiano i lettori: le edizioni lette con una versione vecchia si rileggono
 ESTENSIONI = (".xlsx", ".xls", ".xlsm", ".csv", ".xml", ".zip", ".pdf", ".ods")
 PAROLE_PAGINE = ("prezzar", "prezziar", "elenco prezzi", "elenco regionale", "tariffa", "edizione", "anno ")
 PAROLE_FILE_SCARTATE = ("relazione", "delibera", "avvertenze", "nota metod", "notametod", "manuale", "istruzioni",
@@ -38,8 +39,8 @@ PAROLE_FILE_SCARTATE = ("relazione", "delibera", "avvertenze", "nota metod", "no
                         "norme misurazione", "costi parametrici", "chiariment", "comunicat", "covid",
                         "bollettino", "sicurezza anti")
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-                         "Chrome/126.0 Safari/537.36", "Accept-Language": "it-IT,it;q=0.9"}
+# User-Agent breve: alcuni siti (per esempio la Regione Marche) servono una pagina diversa a quello completo di Chrome
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 S = requests.Session()
 S.headers.update(HEADERS)
 
@@ -96,6 +97,15 @@ def get(url: str, stream: bool = False, timeout: int = 120) -> requests.Response
 
 
 # ------------------------------------------------------------------ ricerca dei file
+def formato(f: dict) -> int:
+    """Ordine di lettura dei formati: Excel, XML, CSV o sconosciuto, PDF."""
+    t = (f["url"] + " " + f["testo"]).lower()
+    for n, chiavi in enumerate((("xlsx", "xls", ".ods", "excel"), ("xml",), ("csv",), ("pdf",))):
+        if any(k in t for k in chiavi):
+            return n
+    return 2
+
+
 def anno_in(testo: str) -> int | None:
     anni = [int(a) for a in re.findall(r"(?<!\d)(20[12]\d)(?!\d)", testo)]
     anni = [a for a in anni if 2015 <= a <= OGGI.year + 1]
@@ -141,8 +151,16 @@ def trova_file(cfg: dict) -> list[dict]:
         r = get(pagina)
         if r is None or "html" not in r.headers.get("Content-Type", "html"):
             continue
+        for _ in range(4):  # alcuni siti a volte rispondono con una pagina ridotta: si riprova con una sessione nuova
+            if livello > 0 or any(e_file(urljoin(r.url, h)) for h in re.findall(r'href="([^"]+)"', r.text)):
+                break
+            time.sleep(5)
+            S.cookies.clear()
+            r = get(pagina) or r
         soup = BeautifulSoup(r.text, "html.parser")
-        anno_pagina = anno_in(soup.title.get_text() if soup.title else "") or anno_in(pagina)
+        intestazioni = " ".join(h.get_text(" ") for h in soup.find_all(["h1", "h2"])[:3])
+        anno_pagina = anno_in(soup.title.get_text() if soup.title else "") or anno_in(pagina) \
+            or anno_in(intestazioni) or (OGGI.year if livello == 0 else None)
         dominio = urlparse(pagina).netloc
         for a in soup.find_all("a", href=True):
             href = urljoin(r.url, a["href"].strip())
@@ -151,8 +169,9 @@ def trova_file(cfg: dict) -> list[dict]:
             testo = " ".join(a.get_text(" ").split())
             tl = (testo + " " + href).lower()
             if e_file(href):
-                if any(s in tl for s in PAROLE_FILE_SCARTATE):
-                    continue
+                scarta = [w for w in PAROLE_FILE_SCARTATE if w in tl]
+                if scarta and not (scarta == ["analisi"] and re.search(r"elenco (articoli|prezzi)", testo.lower())):
+                    continue  # "Elenco articoli ed analisi" (Sardegna) contiene l'elenco prezzi: si tiene
                 if RE_CONDIVISIONE.search(href.split("?")[0]):
                     href = href.split("?")[0].rstrip("/") + "/download"
                 anno = anno_in(testo) or anno_in(href) or anno_pagina
@@ -163,16 +182,15 @@ def trova_file(cfg: dict) -> list[dict]:
                 a_link = anno_in(tl)
                 if a_link is None or a_link >= OGGI.year - 2:  # solo le edizioni recenti
                     da_visitare.append((href, livello + 1))
+    for k in [k for k in trovati if any(e.lower() in (k + " " + trovati[k]["testo"]).lower()
+                                        for e in cfg.get("escludi", []))]:
+        del trovati[k]
     # tiene solo le edizioni più recenti trovate (l'anno in vigore e l'eventuale successivo)
     anni = sorted({f["anno"] for f in trovati.values() if f["anno"]})
     if anni:
         recenti = {a for a in anni if a >= anni[-1] - 1}
         scelti = [f for f in trovati.values() if f["anno"] in recenti]
-        # se un'edizione ha un file strutturato (XML, Excel, CSV) il PDF della stessa edizione non serve
-        strutturati = {f["anno"] for f in scelti
-                       if re.search(r"\.(xml|xlsx?|ods|csv)(?:/|$|\?)", f["url"].lower())}
-        return [f for f in scelti if f["anno"] not in strutturati
-                or not re.search(r"\.pdf(?:/|$|\?)", f["url"].lower())]
+        return scelti
     return list(trovati.values())
 
 
@@ -203,7 +221,7 @@ def numero(v) -> float | None:
 
 
 CHIAVI = {
-    "codice": ("codice", "cod.", "cod ", "articolo", "voce", "tariffa", "n. prezzo", "codice voce", "id"),
+    "codice": ("codice completo", "codice voce", "codice", "cod.", "cod ", "tariffa", "n. prezzo", "articolo", "id"),
     "descrizione": ("descrizione", "declaratoria", "denominazione", "descr", "testo"),
     "unita": ("u.m", "um", "unità", "unita", "misura", "u. m."),
     "prezzo": ("prezzo", "importo", "euro", "€", "valore", "costo"),
@@ -211,17 +229,24 @@ CHIAVI = {
 
 
 def _colonne(intest: list[str]) -> dict[str, int] | None:
+    low = [" ".join(str(c or "").split()).lower() for c in intest]
     pos: dict[str, int] = {}
-    low = [str(c or "").strip().lower() for c in intest]
-    for campo, chiavi in CHIAVI.items():
-        for i, c in enumerate(low):
-            if i in pos.values() or not c:
-                continue
-            if campo == "prezzo" and any(x in c for x in ("sicurezza", "manodopera", "mano d", "incidenza", "%")):
-                continue
-            if any(c == k.strip() or c.startswith(k) or k in c for k in chiavi):
-                pos[campo] = i
-                break
+
+    def cerca(campo, chiavi, esclusi=()):
+        for k in chiavi:  # in ordine di preferenza
+            for n, c in enumerate(low):
+                if n in pos.values() or not c or any(e in c for e in esclusi):
+                    continue
+                if c == k.strip() or c.startswith(k) or k in c:
+                    pos[campo] = n
+                    return
+
+    cerca("codice", CHIAVI["codice"])
+    cerca("prezzo", ("prezzo", "importo", "euro", "€", "valore", "costo"),
+          ("sicurezza", "manodopera", "mano d", "incidenza", "%", "senza", "lettere", "s.g.", "netto"))
+    cerca("unita", CHIAVI["unita"])
+    cerca("descrizione", CHIAVI["descrizione"] + ("articolo", "voce"))
+    cerca("capitolo", ("sottocapitolo", "capitolo", "categoria"))
     if "descrizione" in pos and "prezzo" in pos:
         return pos
     return None
@@ -245,6 +270,8 @@ def da_tabella(righe, origine: str) -> list[dict]:
             return r[j] if j is not None and j < len(r) else None
         desc = " ".join(str(cella("descrizione") or "").split())
         prezzo = numero(cella("prezzo"))
+        if "capitolo" in pos and cella("capitolo"):
+            capitolo = " ".join(str(cella("capitolo")).split())
         cod = str(cella("codice") or "").strip()
         if not desc:
             continue
@@ -438,6 +465,11 @@ RE_PEZZO_COD = re.compile(r"[A-Z0-9][A-Za-z0-9._\-]{0,15}")
 RE_LETTERE = re.compile(r"^[a-zàèéìòù]+/\d{2}$", re.I)  # prezzo in lettere ("trentadue/22")
 
 
+# prezzo seguito da altre colonne (incidenza manodopera, sicurezza): "m   10,94 €   0,00   0,00 €"
+RE_PREZZO_MEZZO = re.compile(
+    rf"(?:^|\s{{2,}})(?P<um>{UNITA})\s{{2,}}(?:€\s*+)?(?P<prezzo>\d{{1,3}}(?:\.\d{{3}})*,\d{{2,4}}|\d+,\d{{2,4}})\s*+€"
+    rf"(?:\s++(?:€\s*+)?[\d.,]++(?:\s*+%)?(?:\s*+€)?){{1,4}}\s*$", re.I)
+RE_COD_NUMERICO = re.compile(r"^(?P<cod>\d{1,3}(?:\.[A-Z0-9]{1,6}){2,7})(?=\s|$)")
 RE_SCHEDA = re.compile(r"^(codice regionale|codice|voce|articolo|unit[àa] di misura|prezzo)\s*:?\s+(.*)$", re.I)
 
 
@@ -489,16 +521,27 @@ def voci_da_testo(testo: str, nome: str) -> list[dict]:
     madre_cod, madre_tit, testo_madre = "", "", []
     cod_attesa = ""
     usate: set[int] = set()
+    prima: list[str] = []
+    capitolo = ""
+    ultima_voce = -10
     for i, r in enumerate(righe):
         if i in usate:
+            continue
+        mcap = re.match(r"^\d+(?:\.\d+)+\.?\s+(?:[A-Z0-9]{1,6}\s+-\s+)?(.{5,150})$", r)
+        if mcap and not RE_PREZZO_FINE.search(grezze[i]) and not RE_PREZZO_MEZZO.search(grezze[i]):
+            capitolo, prima = mcap.group(1).strip(), []  # titolo di sezione ("1.2.15. A90 - Armatura ...")
+            continue
+        if r in ("FINALE", "PREZZO FINALE") or re.fullmatch(r"\d+\s+\[.*\]", r) \
+                or re.fullmatch(r"(?i)pagina\s+\d+\s+di\s+[\d.]+", r) \
+                or (len(r) < 140 and re.search(r"(?i)^\d*\s*(prezzario|elenco prezzi|tariffa)\b.*\b(20\d\d)\b", r)):
             continue
         if not r or RE_LETTERE.match(r) or r.upper().startswith(("CODICE ", "ALLEGATO ")) \
                 or re.match(r"^(pag\.?|pagina)?\s*-?\s*\d+\s*-?(\s*/\s*\d+)?$", r, re.I):
             continue
         codice, resto = "", grezze[i]
-        m = RE_COD_TOKEN.match(resto)
+        m = RE_COD_TOKEN.match(resto) or RE_COD_NUMERICO.match(resto)
         primo = r.split(" ")[0]
-        if m and any(c.isdigit() for c in m.group("cod")):
+        if m and any(c.isdigit() for c in m.group("cod")) and any(c.isalpha() for c in m.group("cod")):
             codice, resto = m.group("cod"), resto[m.end():].strip(" -–")
         elif RE_COD_SOLO_INIZIO.match(primo):
             # codice spezzato su più righe ("VEN26-" / "01CAM.01.0" / "1.a"): le righe sotto iniziano con
@@ -520,28 +563,42 @@ def voci_da_testo(testo: str, nome: str) -> list[dict]:
             if aggiunte:
                 resto = re.sub(r"(\s{2,}\S+\s+(?:€\s*)?[\d.,]+)\s*$", lambda m: " " + " ".join(aggiunte) + m.group(1),
                                resto) if RE_PREZZO_FINE.search(resto) else resto + " " + " ".join(aggiunte)
-        mp = RE_PREZZO_FINE.search(resto)
+        mp = RE_PREZZO_FINE.search(resto) or RE_PREZZO_MEZZO.search(resto)
         if mp:
             prezzo = numero(mp.group("prezzo"))
             desc = " ".join(resto[:mp.start()].split()).strip(" -–:")
             if not codice:
                 codice = cod_attesa
+            if prima and (not madre_tit or not codice.startswith(madre_cod)):
+                desc = " ".join(prima + [desc]).strip()
+            prima = []
             if not desc:
                 desc = madre_tit
             elif madre_tit and codice.startswith(madre_cod) and codice != madre_cod \
                     and not desc.lower().startswith(madre_tit.lower()[:25]):
                 desc = f"{madre_tit} - {desc}"
+            if capitolo and len(desc) < 70 and not (madre_tit and codice.startswith(madre_cod)):
+                desc = f"{capitolo} - {desc}"
             if prezzo is not None and desc:
                 dettaglio = " ".join(testo_madre)[:1500]
                 voci.append({"codice": codice, "descrizione": desc[:500], "dettaglio": dettaglio,
-                             "unita": mp.group("um"), "prezzo": round(prezzo, 4), "capitolo": "", "file": nome})
+                             "unita": mp.group("um"), "prezzo": round(prezzo, 4), "capitolo": capitolo,
+                             "file": nome})
+                ultima_voce = i
             cod_attesa = ""
             continue
         if codice:
             madre_cod, madre_tit, testo_madre = codice, " ".join(resto.split()), []
-            cod_attesa = codice
-        elif madre_tit:
+            cod_attesa, prima = codice, []
+        elif madre_tit and cod_attesa:
             testo_madre.append(r)
+        elif voci and i - ultima_voce <= 2 and r[:1].islower() \
+                and not voci[-1]["descrizione"].endswith((".", ":", ";")) and not prima:
+            voci[-1]["descrizione"] = (voci[-1]["descrizione"] + " " + r)[:500]  # la descrizione continua sotto
+            ultima_voce = i
+        else:
+            prima.append(r)
+            del prima[:-6]  # solo le righe subito prima della voce
     return voci
 
 
@@ -642,7 +699,9 @@ def salva_edizione(regione: str, anno: int, voci: list[dict]) -> int:
     for vecchio in cartella.glob(f"{anno}_voci.csv*"):
         vecchio.unlink()
     scrivi(cartella / f"{anno}_voci.csv.gz", uniche)  # compresso: tutte le voci occupano molto
-    scrivi(cartella / f"{anno}_casa.csv", [v for v in uniche if v["categoria_casa"]])
+    for vecchio in cartella.glob(f"{anno}_casa.csv*"):
+        vecchio.unlink()
+    scrivi(cartella / f"{anno}_casa.csv.gz", [v for v in uniche if v["categoria_casa"]])
     return len(uniche)
 
 
@@ -651,12 +710,13 @@ def riepilogo_casa(stato: dict) -> None:
     righe = []
     for regione, info in sorted(stato.get("regioni", {}).items()):
         ed = info.get("edizione_corrente")
-        p = DATI / "regioni" / regione / f"{ed}_casa.csv"
+        p = DATI / "regioni" / regione / f"{ed}_casa.csv.gz"
         if ed and p.exists():
-            with p.open(encoding="utf-8") as f:
+            with gzip.open(p, "rt", encoding="utf-8") as f:
                 righe += list(csv.DictReader(f, delimiter=";"))
     if righe:
-        scrivi(DATI / "casa_tutte_le_regioni.csv", righe)
+        (DATI / "casa_tutte_le_regioni.csv").unlink(missing_ok=True)
+        scrivi(DATI / "casa_tutte_le_regioni.csv.gz", righe)
 
 
 def scarica(c: dict, firma_prec: str = "") -> tuple[bytes | None, str, str]:
@@ -702,11 +762,13 @@ def main() -> int:
         for c in candidati:
             c["anno"] = c["anno"] or OGGI.year
             prec = stato["file"].get(c["url"], {})
-            b, nome, firma = scarica(c, prec.get("firma", ""))
+            ed = stato["regioni"].get(regione, {}).get(str(c["anno"]), {})
+            gia_salvata = bool(ed) and ed.get("lettore") == VERSIONE_LETTORE
+            b, nome, firma = scarica(c, prec.get("firma", "") if gia_salvata else "")
             if b is None:
                 continue
             impronta = hashlib.sha256(b).hexdigest()
-            if prec.get("sha256") == impronta:
+            if prec.get("sha256") == impronta and gia_salvata:
                 prec["firma"] = firma
                 continue
             letti[c["url"]] = (b, nome)
@@ -714,12 +776,15 @@ def main() -> int:
                                        "letto": str(OGGI)}
             cambiate.add(c["anno"])
         # 2) ogni edizione cambiata si rilegge intera, così il CSV contiene tutti i suoi file
-        ordine = {".xml": 0, ".xlsx": 1, ".xls": 1, ".ods": 1, ".csv": 2, ".zip": 3}
         for anno in sorted(cambiate):
             voci = []
-            for c in sorted(candidati, key=lambda c: ordine.get(Path(letti.get(c["url"], (b"", c["testo"]))[1]).suffix.lower(), 5)):
-                if c["anno"] != anno:
-                    continue
+            gruppo_letto = None
+            for c in sorted((c for c in candidati if c["anno"] == anno), key=formato):
+                # un'edizione pubblicata in più formati si legge nel formato migliore (Excel, XML, CSV, PDF);
+                # si passa al formato successivo solo se quello letto ha dato poche voci
+                if gruppo_letto is not None and formato(c) != gruppo_letto and len(voci) >= 5000:
+                    break
+                gruppo_letto = formato(c)
                 b, nome = letti.get(c["url"]) or scarica(c)[:2]
                 if b is None:
                     continue
@@ -733,11 +798,17 @@ def main() -> int:
                 print(f"  edizione {anno}: nessuna voce leggibile (vedi i file in stato.json con voci = 0)")
                 continue
             n = salva_edizione(regione, anno, voci)
-            stato["regioni"].setdefault(regione, {})[str(anno)] = {"voci": n, "aggiornato": str(OGGI)}
+            stato["regioni"].setdefault(regione, {})[str(anno)] = {"voci": n, "aggiornato": str(OGGI),
+                                                                   "lettore": VERSIONE_LETTORE}
             print(f"  edizione {anno}: {n} voci salvate")
         if not cambiate:
             print("  nessuna novità")
         anni = sorted(int(a) for a in stato["regioni"].get(regione, {}) if a.isdigit())
+        for vecchio in anni[:-2]:  # si tengono solo l'edizione in vigore e la precedente
+            stato["regioni"][regione].pop(str(vecchio), None)
+            for f in (DATI / "regioni" / regione).glob(f"{vecchio}_*"):
+                f.unlink()
+        anni = anni[-2:]
         if anni:
             stato["regioni"][regione]["edizione_corrente"] = anni[-1]
         stato["ultimo_controllo"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
