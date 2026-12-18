@@ -33,7 +33,7 @@ Se una regione sposta la pagina, basta correggere l'indirizzo in `fonti.json`. I
 
 ## Stato al 19/12/2026
 
-Lette: Abruzzo, Calabria, Emilia-Romagna, Lazio, Liguria, Lombardia, Sardegna, Provincia di Trento, Veneto (circa 250.000 voci). Da sistemare in `fonti.json`: Campania e Provincia di Bolzano (pagine fatte in JavaScript, serve l'indirizzo diretto dei file), Basilicata, Piemonte (prezzario su piattaforma online), Sicilia (vale ancora il 2024: servono i file di quell'edizione), Valle d'Aosta; Marche, Toscana, Puglia, Umbria, Friuli Venezia Giulia e Molise non rispondevano dal server di prova e vanno controllate dal primo giro su GitHub.
+Lette: Abruzzo, Calabria, Emilia-Romagna, Lazio, Liguria, Lombardia, Sardegna, Provincia di Trento, Veneto (circa 176.000 voci nelle edizioni in vigore, oltre 300.000 con le precedenti). Da sistemare in `fonti.json`: Campania e Provincia di Bolzano (pagine fatte in JavaScript, serve l'indirizzo diretto dei file), Basilicata, Piemonte (prezzario su piattaforma online), Sicilia (vale ancora il 2024: servono i file di quell'edizione), Valle d'Aosta; Marche, Toscana, Puglia, Umbria, Friuli Venezia Giulia e Molise non rispondevano dal server di prova e vanno controllate dal primo giro su GitHub.
 
 ## Aggiornamento
 
