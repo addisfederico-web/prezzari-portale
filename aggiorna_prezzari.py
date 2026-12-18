@@ -20,7 +20,7 @@ import time
 import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -33,8 +33,10 @@ OGGI = date.today()
 MAX_BYTES = 400 * 1024 * 1024
 ESTENSIONI = (".xlsx", ".xls", ".xlsm", ".csv", ".xml", ".zip", ".pdf", ".ods")
 PAROLE_PAGINE = ("prezzar", "prezziar", "elenco prezzi", "elenco regionale", "tariffa", "edizione", "anno ")
-PAROLE_FILE_SCARTATE = ("relazione", "delibera", "dgr", "avvertenze", "nota metod", "manuale", "istruzioni",
-                        "analisi", "copertina", "errata", "guida", "presentazione", "slide", "verbale")
+PAROLE_FILE_SCARTATE = ("relazione", "delibera", "avvertenze", "nota metod", "notametod", "manuale", "istruzioni",
+                        "analisi", "copertina", "errata", "guida", "presentazione", "slide", "verbale", "indice",
+                        "norme misurazione", "costi parametrici", "chiariment", "comunicat", "covid",
+                        "bollettino", "sicurezza anti")
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
                          "Chrome/126.0 Safari/537.36", "Accept-Language": "it-IT,it;q=0.9"}
@@ -113,8 +115,13 @@ def pagine_da_provare(pagine: list[str]) -> list[str]:
     return list(dict.fromkeys(fuori))
 
 
+RE_CONDIVISIONE = re.compile(r"/(?:index\.php/)?s/[A-Za-z0-9]{10,}/?$")  # cartelle condivise Nextcloud/ownCloud
+
+
 def e_file(href: str) -> bool:
     h = href.lower().split("?")[0]
+    if RE_CONDIVISIONE.search(href.split("?")[0]):
+        return True
     return h.endswith(ESTENSIONI) or "download" in href.lower() or "allegato.aspx" in href.lower() \
         or "servebinary" in href.lower() or "serveblob" in href.lower() or "/documents/" in href.lower()
 
@@ -146,19 +153,26 @@ def trova_file(cfg: dict) -> list[dict]:
             if e_file(href):
                 if any(s in tl for s in PAROLE_FILE_SCARTATE):
                     continue
+                if RE_CONDIVISIONE.search(href.split("?")[0]):
+                    href = href.split("?")[0].rstrip("/") + "/download"
                 anno = anno_in(testo) or anno_in(href) or anno_pagina
                 trovati.setdefault(href, {"url": href, "testo": testo or Path(urlparse(href).path).name,
                                           "anno": anno})
             elif livello < 2 and urlparse(href).netloc.endswith(dominio.split(".", 1)[-1]) \
                     and any(k in tl for k in PAROLE_PAGINE):
                 a_link = anno_in(tl)
-                if a_link is None or a_link >= OGGI.year - 1:  # solo le edizioni recenti
+                if a_link is None or a_link >= OGGI.year - 2:  # solo le edizioni recenti
                     da_visitare.append((href, livello + 1))
     # tiene solo le edizioni più recenti trovate (l'anno in vigore e l'eventuale successivo)
     anni = sorted({f["anno"] for f in trovati.values() if f["anno"]})
     if anni:
         recenti = {a for a in anni if a >= anni[-1] - 1}
-        return [f for f in trovati.values() if f["anno"] in recenti or f["anno"] is None]
+        scelti = [f for f in trovati.values() if f["anno"] in recenti]
+        # se un'edizione ha un file strutturato (XML, Excel, CSV) il PDF della stessa edizione non serve
+        strutturati = {f["anno"] for f in scelti
+                       if re.search(r"\.(xml|xlsx?|ods|csv)(?:/|$|\?)", f["url"].lower())}
+        return [f for f in scelti if f["anno"] not in strutturati
+                or not re.search(r"\.pdf(?:/|$|\?)", f["url"].lower())]
     return list(trovati.values())
 
 
@@ -217,7 +231,7 @@ def da_tabella(righe, origine: str) -> list[dict]:
     """Righe di un foglio o CSV: cerca la riga di intestazione nelle prime 40 righe."""
     righe = [list(r) for r in righe]
     pos, inizio = None, 0
-    for i, r in enumerate(righe[:40]):
+    for i, r in enumerate(righe[:3000]):  # alcuni file hanno pagine di indice e avvertenze prima della tabella
         pos = _colonne([str(c) if c is not None else "" for c in r])
         if pos:
             inizio = i + 1
@@ -246,7 +260,11 @@ def da_tabella(righe, origine: str) -> list[dict]:
 def leggi_excel(b: bytes, nome: str) -> list[dict]:
     voci = []
     try:
-        if nome.lower().endswith((".xlsx", ".xlsm")) or b[:2] == b"PK":
+        if nome.lower().endswith(".ods") or b[:80].find(b"opendocument.spreadsheet") >= 0:
+            import pandas as pd
+            for foglio, df in pd.read_excel(io.BytesIO(b), sheet_name=None, header=None, engine="odf").items():
+                voci += da_tabella(df.where(df.notna(), None).values.tolist(), f"{nome}#{foglio}")
+        elif nome.lower().endswith((".xlsx", ".xlsm")) or b[:2] == b"PK":
             import openpyxl
             wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True)
             for ws in wb.worksheets:
@@ -277,8 +295,9 @@ def leggi_csv(b: bytes, nome: str) -> list[dict]:
 
 
 def leggi_xml(b: bytes, nome: str) -> list[dict]:
-    """XML dei prezzari (formati diversi da regione a regione): per ogni elemento che ha tra i figli
-    o gli attributi una descrizione e un prezzo, prende codice, descrizione, unità e prezzo."""
+    """XML dei prezzari (formati diversi da regione a regione): ogni elemento con un prezzo (attributo o figlio
+    val/prezzo/importo) e una descrizione (attributo, figlio o testo dell'elemento) è una voce; la descrizione
+    estesa e il titolo si prendono dagli elementi sopra (sint/estesa/desc), come nel formato del Veneto."""
     from lxml import etree
     try:
         root = etree.fromstring(b, etree.XMLParser(recover=True, huge_tree=True))
@@ -287,33 +306,107 @@ def leggi_xml(b: bytes, nome: str) -> list[dict]:
         return []
     if root is None:
         return []
+    if any(isinstance(e.tag, str) and etree.QName(e).localname == "prodotto" for e in root.iter()):
+        return leggi_six(root, nome)
 
-    def nome_tag(el):
+    def loc(el):
         return etree.QName(el).localname.lower() if isinstance(el.tag, str) else ""
 
-    def campo(el, chiavi):
+    def attr(el, chiavi, esatte=()):
         for k, v in el.attrib.items():
-            if any(c in k.lower() for c in chiavi):
+            kl = k.lower()
+            if kl in esatte or any(c in kl for c in chiavi):
                 return v
+        return None
+
+    def figlio(el, chiavi):
         for f in el:
-            n = nome_tag(f)
-            if any(c in n for c in chiavi):
+            if any(c in loc(f) for c in chiavi):
                 t = " ".join("".join(f.itertext()).split())
                 if t:
                     return t
         return None
 
+    cache: dict = {}
+
+    def sopra(a, chiavi):
+        k = (id(a), chiavi)
+        if k not in cache:
+            cache[k] = figlio(a, chiavi) or ""
+        return cache[k]
+
     voci = []
     for el in root.iter():
         if not isinstance(el.tag, str):
             continue
-        prezzo = numero(campo(el, ("prezzo", "price", "importo", "valore")))
-        desc = campo(el, ("descr", "declar", "testo", "desc"))
-        if prezzo is None or not desc:
+        p = numero(attr(el, ("prezzo", "price", "importo", "valore"), ("val",)) or figlio(el, ("prezzo", "price", "importo")))
+        if p is None:
             continue
-        voci.append({"codice": campo(el, ("codice", "code", "cod", "id")) or "", "descrizione": desc,
-                     "unita": campo(el, ("um", "unita", "misura", "unit")) or "", "prezzo": round(prezzo, 4),
-                     "capitolo": "", "file": nome})
+        desc = attr(el, ("descr", "declar"), ("desc",)) or figlio(el, ("descr", "declar", "testo", "sint")) \
+            or (" ".join((el.text or "").split()) if len(el) == 0 else "")
+        titolo, estesa = "", ""
+        for n_su, a in enumerate(el.iterancestors()):
+            if n_su > 3:  # titolo e descrizione estesa stanno negli elementi appena sopra la voce
+                break
+            titolo = titolo or sopra(a, ("sint", "titolo"))
+            estesa = estesa or sopra(a, ("estesa", "descrizione_estesa"))
+            if titolo and estesa:
+                break
+        if not desc:
+            desc = titolo
+        elif titolo and not desc.lower().startswith(titolo.lower()[:25]):
+            desc = f"{titolo} - {desc}"
+        if not desc:
+            continue
+        voci.append({"codice": attr(el, ("codice", "code"), ("cod", "id")) or figlio(el, ("codice",)) or "",
+                     "descrizione": desc[:500], "dettaglio": estesa[:1500],
+                     "unita": attr(el, ("unita", "misura", "unit"), ("um", "umi")) or figlio(el, ("um", "unita")) or "",
+                     "prezzo": round(p, 4), "capitolo": "", "file": nome})
+    return voci
+
+
+def leggi_six(root, nome: str) -> list[dict]:
+    """Formato SIX (six.xsd), usato da molte regioni: elementi <prodotto> con prdId, descrizione breve/estesa,
+    unità di misura per id e <prdQuotazione valore=...>; le voci madri (voce="true") danno il titolo."""
+    from lxml import etree
+
+    def loc(e):
+        return etree.QName(e).localname if isinstance(e.tag, str) else ""
+
+    unita = {}
+    for u in root.iter():
+        if loc(u) == "unitaDiMisura":
+            d = next((x for x in u if loc(x) == "udmDescrizione"), None)
+            unita[u.get("unitaDiMisuraId")] = (d.get("breve") if d is not None else "") or u.get("simbolo", "")
+    voci, madri = [], {}
+    for pr in root.iter():
+        if loc(pr) != "prodotto":
+            continue
+        cod = pr.get("prdId") or ""
+        d = next((x for x in pr if loc(x) == "prdDescrizione"), None)
+        breve = (d.get("breve") if d is not None else "") or ""
+        estesa = (d.get("estesa") if d is not None else "") or ""
+        q = next((x for x in pr if loc(x) == "prdQuotazione"), None)
+        if q is None or q.get("valore") in (None, ""):
+            if cod:
+                madri[cod] = (estesa or breve)
+            continue
+        p = numero(q.get("valore"))
+        if p is None:
+            continue
+        titolo, dettaglio = "", ""
+        for k in range(cod.count("."), 0, -1):
+            m = madri.get(cod.rsplit(".", cod.count(".") - k + 1)[0])
+            if m:
+                dettaglio = m
+                break
+        desc = estesa or breve
+        if dettaglio and len(desc) < 200 and not desc.lower().startswith(dettaglio.lower()[:25]):
+            titolo = dettaglio.split(":")[0][:200]
+            desc = f"{titolo} - {desc}"
+        voci.append({"codice": cod, "descrizione": " ".join(desc.split())[:500], "dettaglio": " ".join(dettaglio.split())[:1500],
+                     "unita": unita.get(pr.get("unitaDiMisuraId"), ""), "prezzo": round(p, 4), "capitolo": "",
+                     "file": nome})
     return voci
 
 
@@ -335,28 +428,120 @@ def leggi_pdf(b: bytes, nome: str) -> list[dict]:
     return voci
 
 
-def voci_da_testo(testo: str, nome: str) -> list[dict]:
-    voci, cod, buf, capitolo = [], "", [], ""
+RE_COD_TOKEN = re.compile(r"^(?P<cod>[A-Z]{2,8}\d{0,4}[A-Z]?(?:[._\-/][A-Za-z0-9]{1,8}){1,9})(?=\s|$)")
+RE_COD_SOLO_INIZIO = re.compile(r"^[A-Z]{2,8}\d{0,4}(?:[._\-][A-Z]{1,4})*[._\-]$")  # "VEN26-" a capo, il resto del codice sotto
+RE_COD_CONTINUA = re.compile(r"^((?:[A-Z]{1,3}[.\-]){0,2}\d{1,3}(?:[._][A-Za-z0-9]{1,6}){1,8})(?=\s|$)")
+RE_PREZZO_FINE = re.compile(
+    rf"(?:^|\s{{2,}})(?P<um>{UNITA})\s++(?:(?:€\s*+)?-?[\d.,]++(?:\s*+%)?\s++){{0,3}}(?:€\s*+)?(?P<prezzo>\d{{1,3}}(?:\.\d{{3}})*,\d{{2,4}}|\d+,\d{{2,4}})\s*$",
+    re.I)
+RE_PEZZO_COD = re.compile(r"[A-Z0-9][A-Za-z0-9._\-]{0,15}")
+RE_LETTERE = re.compile(r"^[a-zàèéìòù]+/\d{2}$", re.I)  # prezzo in lettere ("trentadue/22")
+
+
+RE_SCHEDA = re.compile(r"^(codice regionale|codice|voce|articolo|unit[àa] di misura|prezzo)\s*:?\s+(.*)$", re.I)
+
+
+def voci_da_schede(testo: str, nome: str) -> list[dict]:
+    """Prezzari a schede (per esempio la Calabria): ogni voce ha righe "Codice regionale:", "Voce:",
+    "Articolo:", "Unità di misura" e "Prezzo" (si prende il prezzo finale, non quello senza spese generali)."""
+    voci, cur, campo = [], {}, ""
     for riga in testo.splitlines():
         r = " ".join(riga.split())
-        if not r or re.match(r"^(pag\.?|pagina)?\s*-?\s*\d+\s*-?$", r, re.I) or r.upper().startswith(("CODICE DESCRIZIONE", "PREZZARIO")):
-            continue
-        m = RE_CODICE.match(r)
+        m = RE_SCHEDA.match(r)
         if m:
-            cod, buf = m.group("cod"), [m.group("resto")]
-        elif cod:
-            buf.append(r)
-        else:
+            k = m.group(1).lower()
+            v = m.group(2).strip()
+            if k.startswith("codice"):
+                cur, campo = {"codice": v.split(" ")[0]}, ""
+            elif k == "voce":
+                cur["voce"], campo = re.sub(r"^\d+\s+", "", v), "voce"
+            elif k == "articolo":
+                cur["articolo"], campo = re.sub(r"^\d+\s+", "", v), "articolo"
+            elif k.startswith("unit"):
+                cur["unita"], campo = v, ""
+            elif k == "prezzo" and "codice" in cur and "prezzo" not in cur:
+                p = numero(v.replace("€", "").strip())
+                if p is not None:
+                    cur["prezzo"] = p
+                    desc = cur.get("voce", "")
+                    if cur.get("articolo"):
+                        desc = f"{desc} - {cur['articolo']}" if desc else cur["articolo"]
+                    voci.append({"codice": cur["codice"], "descrizione": desc[:500], "dettaglio": "",
+                                 "unita": cur.get("unita", ""), "prezzo": round(p, 4), "capitolo": "", "file": nome})
             continue
-        mm = RE_RIGA_PDF.match(" ".join(buf))
-        if mm and cod:
-            p = numero(mm.group("prezzo"))
-            if p is not None:
-                voci.append({"codice": cod, "descrizione": " ".join(mm.group("desc").split())[:2000],
-                             "unita": mm.group("um"), "prezzo": round(p, 4), "capitolo": capitolo, "file": nome})
-            cod, buf = "", []
-        elif m and len(" ".join(buf)) < 120 and r.isupper():
-            capitolo = " ".join(buf)
+        if campo and r and cur and not r.lower().startswith(("prezzo", "spese", "utili", "incidenza", "di cui", "pagina")):
+            cur[campo] = cur.get(campo, "") + " " + r
+        elif not r:
+            campo = ""
+    return voci
+
+
+def voci_da_testo(testo: str, nome: str) -> list[dict]:
+    if len(re.findall(r"(?im)^\s*codice regionale\s*:", testo[:2_000_000])) > 20:
+        return voci_da_schede(testo, nome)
+    """Legge le voci dal testo di un PDF (pdftotext -layout). Ogni voce finisce con unità di misura e prezzo
+    a fine riga; il codice sta all'inizio della stessa riga, o della riga prima (voce con descrizione lunga),
+    o è spezzato su due righe ("VEN26-" e sotto "01.09.03.00"). Le sotto-voci (a, b, c) prendono il titolo
+    della voce madre."""
+    grezze = [r.strip() for r in testo.splitlines()]  # gli spazi lunghi separano le colonne
+    righe = [" ".join(r.split()) for r in grezze]
+    voci = []
+    madre_cod, madre_tit, testo_madre = "", "", []
+    cod_attesa = ""
+    usate: set[int] = set()
+    for i, r in enumerate(righe):
+        if i in usate:
+            continue
+        if not r or RE_LETTERE.match(r) or r.upper().startswith(("CODICE ", "ALLEGATO ")) \
+                or re.match(r"^(pag\.?|pagina)?\s*-?\s*\d+\s*-?(\s*/\s*\d+)?$", r, re.I):
+            continue
+        codice, resto = "", grezze[i]
+        m = RE_COD_TOKEN.match(resto)
+        primo = r.split(" ")[0]
+        if m and any(c.isdigit() for c in m.group("cod")):
+            codice, resto = m.group("cod"), resto[m.end():].strip(" -–")
+        elif RE_COD_SOLO_INIZIO.match(primo):
+            # codice spezzato su più righe ("VEN26-" / "01CAM.01.0" / "1.a"): le righe sotto iniziano con
+            # un pezzo di codice, e dopo il pezzo può continuare la descrizione
+            codice, resto, aggiunte = primo, resto[len(primo):].strip(), []
+            for k in (1, 2):
+                if i + k >= len(righe) or not righe[i + k]:
+                    break
+                pezzo = righe[i + k].split(" ")[0]
+                if not (RE_PEZZO_COD.fullmatch(pezzo) and any(c.isdigit() for c in pezzo)) \
+                        or RE_COD_SOLO_INIZIO.match(pezzo) or RE_COD_TOKEN.match(pezzo) and pezzo[:3] == primo[:3]:
+                    break
+                codice += pezzo
+                usate.add(i + k)
+                dopo = " ".join(righe[i + k].split(" ")[1:])
+                dopo = " ".join(w for w in dopo.split() if not RE_LETTERE.match(w))
+                if dopo:
+                    aggiunte.append(dopo)
+            if aggiunte:
+                resto = re.sub(r"(\s{2,}\S+\s+(?:€\s*)?[\d.,]+)\s*$", lambda m: " " + " ".join(aggiunte) + m.group(1),
+                               resto) if RE_PREZZO_FINE.search(resto) else resto + " " + " ".join(aggiunte)
+        mp = RE_PREZZO_FINE.search(resto)
+        if mp:
+            prezzo = numero(mp.group("prezzo"))
+            desc = " ".join(resto[:mp.start()].split()).strip(" -–:")
+            if not codice:
+                codice = cod_attesa
+            if not desc:
+                desc = madre_tit
+            elif madre_tit and codice.startswith(madre_cod) and codice != madre_cod \
+                    and not desc.lower().startswith(madre_tit.lower()[:25]):
+                desc = f"{madre_tit} - {desc}"
+            if prezzo is not None and desc:
+                dettaglio = " ".join(testo_madre)[:1500]
+                voci.append({"codice": codice, "descrizione": desc[:500], "dettaglio": dettaglio,
+                             "unita": mp.group("um"), "prezzo": round(prezzo, 4), "capitolo": "", "file": nome})
+            cod_attesa = ""
+            continue
+        if codice:
+            madre_cod, madre_tit, testo_madre = codice, " ".join(resto.split()), []
+            cod_attesa = codice
+        elif madre_tit:
+            testo_madre.append(r)
     return voci
 
 
@@ -364,6 +549,8 @@ def leggi(b: bytes, nome: str) -> list[dict]:
     n = nome.lower().split("?")[0]
     if b[:4] == b"%PDF" or n.endswith(".pdf"):
         return leggi_pdf(b, nome)
+    if b[:2] == b"PK" and b[:80].find(b"opendocument") >= 0:
+        return leggi_excel(b, nome if n.endswith(".ods") else nome + ".ods")
     if b[:2] == b"PK" and not n.endswith((".xlsx", ".xlsm", ".ods")):
         voci = []
         try:
@@ -426,7 +613,7 @@ def categoria(desc: str) -> str:
 
 
 # ------------------------------------------------------------------ salvataggio
-CAMPI = ["regione", "edizione", "codice", "descrizione", "unita", "prezzo", "capitolo", "categoria_casa", "file"]
+CAMPI = ["regione", "edizione", "codice", "descrizione", "unita", "prezzo", "capitolo", "categoria_casa", "dettaglio", "file"]
 
 
 def scrivi(path: Path, righe: list[dict]) -> None:
@@ -442,11 +629,13 @@ def scrivi(path: Path, righe: list[dict]) -> None:
 def salva_edizione(regione: str, anno: int, voci: list[dict]) -> int:
     viste, uniche = set(), []
     for v in voci:
-        k = (v["codice"], v["descrizione"][:200], v["unita"], v["prezzo"])
+        # stessa voce in più formati (XML, Excel, PDF): vale la prima letta, cioè quella del formato più ricco
+        k = (v["codice"], v["prezzo"]) if v["codice"] else (v["descrizione"][:200], v["unita"], v["prezzo"])
         if k in viste:
             continue
         viste.add(k)
-        v.update(regione=regione, edizione=anno, categoria_casa=categoria(v["descrizione"]))
+        v.update(regione=regione, edizione=anno,
+                 categoria_casa=categoria(v["descrizione"] + " " + v.get("dettaglio", "")[:300]))
         uniche.append(v)
     uniche.sort(key=lambda v: (v["codice"], v["descrizione"]))
     cartella = DATI / "regioni" / regione
@@ -493,7 +682,7 @@ def scarica(c: dict, firma_prec: str = "") -> tuple[bytes | None, str, str]:
     if not re.search(r"\.\w{2,4}$", nome):
         m = re.search(r'filename\*?=(?:UTF-8\'\')?"?([^";]+)', r.headers.get("Content-Disposition", ""))
         nome = m.group(1) if m else nome + Path(urlparse(c["url"]).path).suffix
-    return r.content, nome, firma
+    return r.content, unquote(nome), firma
 
 
 def main() -> int:
@@ -529,9 +718,10 @@ def main() -> int:
                                        "letto": str(OGGI)}
             cambiate.add(c["anno"])
         # 2) ogni edizione cambiata si rilegge intera, così il CSV contiene tutti i suoi file
+        ordine = {".xml": 0, ".xlsx": 1, ".xls": 1, ".ods": 1, ".csv": 2, ".zip": 3}
         for anno in sorted(cambiate):
             voci = []
-            for c in candidati:
+            for c in sorted(candidati, key=lambda c: ordine.get(Path(letti.get(c["url"], (b"", c["testo"]))[1]).suffix.lower(), 5)):
                 if c["anno"] != anno:
                     continue
                 b, nome = letti.get(c["url"]) or scarica(c)[:2]

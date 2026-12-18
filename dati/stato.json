@@ -1,0 +1,239 @@
+{
+ "file": {
+  "https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-impianti-elettrici-regione-abruzzo-2026.pdf": {
+   "anno": 2026,
+   "firma": "\"35b7df-65826e77ff462\"|Mon, 03 Aug 2026 16:19:36 GMT|3520479",
+   "letto": "2026-12-18",
+   "regione": "abruzzo",
+   "sha256": "5b397bece339b0593f2c001eaa2b3eff74fed22fdbc7ec9dd3ed47930a9a2678",
+   "voci": 2632
+  },
+  "https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-regione-abruzzo-2026-manodopera-noli-prestazioni.pdf": {
+   "anno": 2026,
+   "firma": "\"b855a-65826e7803ab2\"|Mon, 03 Aug 2026 16:19:36 GMT|755034",
+   "letto": "2026-12-18",
+   "regione": "abruzzo",
+   "sha256": "8cf4480eca7dbc8ee56d9fa068e7602c404b6975ac395fa8bcb9cf26b5debcff",
+   "voci": 458
+  },
+  "https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-regione-abruzzo-impianti-tecnologici-2026.pdf": {
+   "anno": 2026,
+   "firma": "\"81d8ac-65826e77f8ae9\"|Mon, 03 Aug 2026 16:19:36 GMT|8509612",
+   "letto": "2026-12-18",
+   "regione": "abruzzo",
+   "sha256": "6f1a38cfb53a8e228241ecb62b06bf3a5b5d039a60b3ece400e7b20ab29c0bc0",
+   "voci": 5502
+  },
+  "https://regione.lazio.it/sites/default/files/2022-04/Tariffa-dei-prezzi-2022.pdf": {
+   "anno": 2022,
+   "firma": "\"6401c46a-a9e7a3\"|Fri, 03 Mar 2023 09:56:58 GMT|11134883",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "c84cb42985e424b1615cf568fc76c8790d0ad1047dad6b3f5d110e2fc1c7732a",
+   "voci": 11500
+  },
+  "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/aggiornamenti-2025/prezzario-er-2025.xls/@@download/file": {
+   "anno": 2025,
+   "firma": "|Wed, 12 Feb 2025 09:23:33 GMT|8067072",
+   "letto": "2026-12-18",
+   "regione": "emilia_romagna",
+   "sha256": "2f044016e835dd89149837348c418b21cb38570d58b839b1c2f7e8f23532c8c2",
+   "voci": 0
+  },
+  "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/export-prezzario-da-alice-oopp_2026.xml/@@download/file": {
+   "anno": 2026,
+   "firma": "|Thu, 04 Jun 2026 08:43:17 GMT|1406408",
+   "letto": "2026-12-18",
+   "regione": "emilia_romagna",
+   "sha256": "dc3e2b6f20accd8100d2619c8972de1a8e510129426f8678fc7428802f491777",
+   "voci": 23170
+  },
+  "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/prezzario_rer_2026_definitivo_17_12_25.xlsx/@@download/file": {
+   "anno": 2026,
+   "firma": "|Thu, 04 Jun 2026 08:43:48 GMT|3030731",
+   "letto": "2026-12-18",
+   "regione": "emilia_romagna",
+   "sha256": "05b57aa22f205e657e7f94f1c8c5aea812cba6b1b867d36c94c04576d16bbc1c",
+   "voci": 23869
+  },
+  "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario2025finale.xml/@@download/file": {
+   "anno": 2025,
+   "firma": "|Tue, 15 Apr 2025 17:51:15 GMT|1356321",
+   "letto": "2026-12-18",
+   "regione": "emilia_romagna",
+   "sha256": "598400b0240652c4d3c2c7f601294d3080f3ddfa8f6e9c413dfc4d09a0e3e5f5",
+   "voci": 23956
+  },
+  "https://www.regione.calabria.it/wp-content/uploads/2024/10/prezzario2024.pdf": {
+   "anno": 2024,
+   "firma": "\"1180547-62535b44212e0\"|Thu, 24 Oct 2024 09:34:07 GMT|18351431",
+   "letto": "2026-12-18",
+   "regione": "calabria",
+   "sha256": "25ec2cc0d2d05f28d3b06efeeebb7501cf0546549f991b15eb3412272af14bbf",
+   "voci": 24560
+  },
+  "https://www.regione.calabria.it/wp-content/uploads/2025/06/DGR-219_21-05-2025-Allegato-3-Articoli.pdf": {
+   "anno": 2025,
+   "firma": "\"1107cf3-63865bd46c0ac\"|Wed, 25 Jun 2025 13:51:18 GMT|17857779",
+   "letto": "2026-12-18",
+   "regione": "calabria",
+   "sha256": "a0f3a626746192cf44bbc3cb885092729907ddd1cac17ec0edc63fd9c7e65a42",
+   "voci": 24594
+  },
+  "https://www.regione.lazio.it/sites/default/files/2022-04/Tariffa%20dei%20prezzi%202012.pdf": {
+   "anno": 2022,
+   "firma": "\"6401c46a-44591e\"|Fri, 03 Mar 2023 09:56:58 GMT|4479262",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "045f37865a72b0931cdb4345eeaef7e0da982e6bfdf4850822fd45d11b2920f2",
+   "voci": 9359
+  },
+  "https://www.regione.lazio.it/sites/default/files/2022-04/Tariffe%20dei%20prezzi%202007.pdf": {
+   "anno": 2022,
+   "firma": "\"6401c46a-32e5d4\"|Fri, 03 Mar 2023 09:56:58 GMT|3335636",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "c386df2abd9b71f248db7b2230bc53b53d097aee7afab39aede4ffd47d4fed01",
+   "voci": 7310
+  },
+  "https://www.regione.lazio.it/sites/default/files/2022-04/Tariffe%20dei%20prezzi%202010.pdf": {
+   "anno": 2022,
+   "firma": "\"6401c469-408f1a\"|Fri, 03 Mar 2023 09:56:57 GMT|4230938",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "0fec39c6720d4522e9e07986d6af1cca4c640270a8db2dd0e8e7c90927ba9b41",
+   "voci": 8551
+  },
+  "https://www.regione.lazio.it/sites/default/files/2022-08/Tariffa%20dei%20Prezzi%20Edizione%20Luglio%202022.pdf": {
+   "anno": 2022,
+   "firma": "\"6401c47a-8c7cab\"|Fri, 03 Mar 2023 09:57:14 GMT|9206955",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "c0322f28f8c2ac3d0c05a3792447716a108860889437d354e1d15a2dbf312b36",
+   "voci": 11724
+  },
+  "https://www.regione.lazio.it/sites/default/files/2023-05/Tariffa_2023_formato_open_DATA%20%281%29.zip": {
+   "anno": 2023,
+   "firma": "\"645cdcd4-8ddf0\"|Thu, 11 May 2023 12:17:24 GMT|581104",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "7a84f5b2b87caf8b9c50180961f9b772421e307aa26605ec0db0f9d14fc6dd95",
+   "voci": 5169
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoA.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f6dc-c2f79\"|Thu, 20 Apr 2023 08:25:00 GMT|798585",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "7370597456e0204f4487d462e4584437762af55f9aa2e789e0eac18ad2ae068f",
+   "voci": 2711
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoB.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f71c-5e800\"|Thu, 20 Apr 2023 08:26:04 GMT|387072",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "217a3eb96b2cba07664d19156eaa4cd911772897ba87f6c62b31f0fdb227f391",
+   "voci": 1456
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoC.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f74b-4d293\"|Thu, 20 Apr 2023 08:26:51 GMT|316051",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "3fc30765d00d99226183d1c73551bfe579c6d0fc9d6e661d300d5e5ad51d0eee",
+   "voci": 798
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoD.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f78c-6f5bf\"|Thu, 20 Apr 2023 08:27:56 GMT|456127",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "5ccbb788edd11d3cfdb5e4befb31251288665a6dd69e58ac528b1380d1644c0c",
+   "voci": 2792
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoE.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f7bb-56f21\"|Thu, 20 Apr 2023 08:28:43 GMT|356129",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "210ce4953aa33760244fb37e67c3b4b0806c6164c868ca910d8756711de151ab",
+   "voci": 2874
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoF.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f7ea-3651f\"|Thu, 20 Apr 2023 08:29:30 GMT|222495",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "f68f7f2248c7e38f6838dfc24d11a200a91e5ea12937a5409685bcf8f292e180",
+   "voci": 270
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoG.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f829-245a7\"|Thu, 20 Apr 2023 08:30:33 GMT|148903",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "4700bc5a968084e8c11187af76a8538351025a0e92e4ae8ba0adb26aedb8a0c7",
+   "voci": 323
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoH.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f85d-545d3\"|Thu, 20 Apr 2023 08:31:25 GMT|345555",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "0a85c5114dc22f4e69865ff8796b6e28fd2e97ddeae52026f5977e2fdf2064c9",
+   "voci": 423
+  },
+  "https://www.regione.lazio.it/sites/default/files/documentazione/INF-DGR-101-14-04-2023-AllegatoS.pdf": {
+   "anno": 2023,
+   "firma": "\"6440f8bc-42681\"|Thu, 20 Apr 2023 08:33:00 GMT|272001",
+   "letto": "2026-12-18",
+   "regione": "lazio",
+   "sha256": "f6bcca7f43ebaa1901f3da58f9ae9c325d0a9b08f24a96eada6eac94cd8b15f4",
+   "voci": 938
+  }
+ },
+ "regioni": {
+  "abruzzo": {
+   "2026": {
+    "aggiornato": "2026-12-18",
+    "voci": 8592
+   },
+   "edizione_corrente": 2026
+  },
+  "calabria": {
+   "2024": {
+    "aggiornato": "2026-12-18",
+    "voci": 24555
+   },
+   "2025": {
+    "aggiornato": "2026-12-18",
+    "voci": 24590
+   },
+   "edizione_corrente": 2025
+  },
+  "emilia_romagna": {
+   "2025": {
+    "aggiornato": "2026-12-18",
+    "voci": 23956
+   },
+   "2026": {
+    "aggiornato": "2026-12-18",
+    "voci": 33534
+   },
+   "edizione_corrente": 2026
+  },
+  "lazio": {
+   "2022": {
+    "aggiornato": "2026-12-18",
+    "voci": 32083
+   },
+   "2023": {
+    "aggiornato": "2026-12-18",
+    "voci": 17623
+   },
+   "edizione_corrente": 2023
+  }
+ },
+ "ultimo_controllo": "2026-12-18T22:07:09+00:00"
+}
