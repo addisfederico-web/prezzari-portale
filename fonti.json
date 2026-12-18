@@ -1,0 +1,27 @@
+{
+ "_nota": "Per ogni regione: 'pagine' = pagine ufficiali dove la regione pubblica il prezzario (lo script ci cerca i file e segue i link alle pagine dell'edizione); 'file' = indirizzi diretti di file, per le regioni che pubblicano solo nel bollettino. Si modifica a mano quando una regione sposta la pagina.",
+ "abruzzo": {"nome": "Abruzzo", "pagine": ["https://www.regione.abruzzo.it/content/prezzario-regionale"], "file": [
+   "https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-regione-abruzzo-impianti-tecnologici-2026.pdf",
+   "https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-impianti-elettrici-regione-abruzzo-2026.pdf",
+   "https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-regione-abruzzo-2026-manodopera-noli-prestazioni.pdf"]},
+ "basilicata": {"nome": "Basilicata", "pagine": ["https://www.regione.basilicata.it/prezzario-regionale/"], "file": []},
+ "bolzano": {"nome": "Provincia di Bolzano", "pagine": ["https://contratti-pubblici.provincia.bz.it/it/sistema-informativo-contratti-pubblici/prezzario-provinciale-2026"], "file": []},
+ "calabria": {"nome": "Calabria", "pagine": ["https://www.regione.calabria.it/infrastrutture-difesa-del-suolo-e-mobilita/prezzario-regionale-oo-pp/"], "file": []},
+ "campania": {"nome": "Campania", "pagine": ["https://prezzario.regione.campania.it/2026"], "file": []},
+ "emilia_romagna": {"nome": "Emilia-Romagna", "pagine": ["https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi", "https://territorio.regione.emilia-romagna.it/osservatorio/Elenco-regionale-prezzi"], "file": []},
+ "friuli_venezia_giulia": {"nome": "Friuli Venezia Giulia", "pagine": ["https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/"], "file": []},
+ "lazio": {"nome": "Lazio", "pagine": ["https://www.regione.lazio.it/cittadini/lavori-pubblici-infrastrutture/tariffa-prezzi-lavori-pubblici"], "file": []},
+ "liguria": {"nome": "Liguria", "pagine": ["https://www.regione.liguria.it/homepage-urbanistica-e-territorio/cosa-cerchi/appalti-pubblici/prezzario.html"], "file": []},
+ "lombardia": {"nome": "Lombardia", "pagine": ["https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/opere-pubbliche/prezzario-regionale-dei-lavori-pubblici/ser-prezzario-infr"], "file": []},
+ "marche": {"nome": "Marche", "pagine": ["https://www.regione.marche.it/Regione-Utile/Edilizia-e-Lavori-Pubblici/Prezzario-regionale-lavori-pubblici"], "file": []},
+ "molise": {"nome": "Molise", "pagine": ["https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/11521"], "file": []},
+ "piemonte": {"nome": "Piemonte", "pagine": ["https://www.regione.piemonte.it/web/temi/protezione-civile-difesa-suolo-opere-pubbliche/opere-pubbliche/prezzario-regione-piemonte-2026", "https://www.regione.piemonte.it/web/temi/protezione-civile-difesa-suolo-opere-pubbliche/prezzario-regione-piemonte-delibere-approvazione"], "file": []},
+ "puglia": {"nome": "Puglia", "pagine": ["https://www.regione.puglia.it/it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche"], "file": []},
+ "sardegna": {"nome": "Sardegna", "pagine": ["https://www.regione.sardegna.it/atti-bandi-archivi/atti-amministrativi/prezzari-e-tariffari/prezzario-dei-lavori-pubblici"], "file": []},
+ "sicilia": {"nome": "Sicilia", "pagine": ["https://www.regione.sicilia.it/la-regione-informa/proroga-prezzario-unico-regionale-lavori-pubblici-l-anno-2026-2"], "file": []},
+ "toscana": {"nome": "Toscana", "pagine": ["https://www.regione.toscana.it/-/prezzario-dei-lavori-2026-della-toscana"], "file": []},
+ "trento": {"nome": "Provincia di Trento", "pagine": ["https://contrattipubblici.provincia.tn.it/Servizi/Elenco-Prezzi-P.A.T./Anno-2026"], "file": []},
+ "umbria": {"nome": "Umbria", "pagine": ["https://www.regione.umbria.it/opere-pubbliche/edizione-in-vigore"], "file": []},
+ "valle_d_aosta": {"nome": "Valle d'Aosta", "pagine": ["https://www.regione.vda.it/operepubbliche/default_i.aspx"], "file": []},
+ "veneto": {"nome": "Veneto", "pagine": ["https://www.regione.veneto.it/web/lavori-pubblici/prezzario-regionale"], "file": []}
+}

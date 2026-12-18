@@ -1,0 +1,59 @@
+name: Aggiorna prezzari
+
+# Ogni lunedì controlla le pagine ufficiali delle regioni. Scarica solo i file nuovi o cambiati
+# (per gli altri legge solo le intestazioni) e rilegge solo le edizioni che hanno file nuovi.
+# A mano: Actions > Aggiorna prezzari > Run workflow, con le regioni da controllare (vuoto = tutte).
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      regioni:
+        description: "Regioni separate da spazio, come in fonti.json (vuoto = tutte)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prezzari
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Dipendenze
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q poppler-utils
+          pip install -r requirements.txt
+
+      - name: Scarica ed elabora
+        run: python aggiorna_prezzari.py ${{ inputs.regioni }}
+
+      - name: Salva i dati
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dati
+          if git diff --cached --quiet; then
+            echo "Nessun dato nuovo"
+            exit 0
+          fi
+          git commit -q -m "Aggiornamento prezzari $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q && exit 0
+            sleep 10
+          done
+          exit 1
