@@ -641,11 +641,7 @@ def salva_edizione(regione: str, anno: int, voci: list[dict]) -> int:
     cartella = DATI / "regioni" / regione
     for vecchio in cartella.glob(f"{anno}_voci.csv*"):
         vecchio.unlink()
-    tutto = cartella / f"{anno}_voci.csv"
-    scrivi(tutto, uniche)
-    if tutto.stat().st_size > 50 * 1024 * 1024:  # limite consigliato da GitHub per file
-        tutto.unlink()
-        scrivi(cartella / f"{anno}_voci.csv.gz", uniche)
+    scrivi(cartella / f"{anno}_voci.csv.gz", uniche)  # compresso: tutte le voci occupano molto
     scrivi(cartella / f"{anno}_casa.csv", [v for v in uniche if v["categoria_casa"]])
     return len(uniche)
 

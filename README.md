@@ -8,7 +8,7 @@ Formato di tutti i CSV: UTF-8, separatore `;`, prezzi con il punto decimale, in 
 
 | File | Contenuto |
 |---|---|
-| `dati/regioni/<regione>/<anno>_voci.csv` | Tutte le voci dell'edizione: `regione, edizione, codice, descrizione, unita, prezzo, capitolo, categoria_casa, file` (`.csv.gz` se supera i 50 MB) |
+| `dati/regioni/<regione>/<anno>_voci.csv.gz` | Tutte le voci dell'edizione, compresse: `regione, edizione, codice, descrizione, unita, prezzo, capitolo, categoria_casa, dettaglio, file` (`dettaglio` è la descrizione estesa della voce madre) |
 | `dati/regioni/<regione>/<anno>_casa.csv` | Solo le voci utili alla casa, con la categoria |
 | `dati/casa_tutte_le_regioni.csv` | Le voci utili alla casa dell'edizione più recente di ogni regione, in un solo file |
 | `dati/stato.json` | Ogni file letto: regione, edizione, impronta, voci lette; edizione corrente di ogni regione |
