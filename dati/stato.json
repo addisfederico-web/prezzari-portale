@@ -121,6 +121,30 @@
    "sha256": "6127f96b12c843b46315514cffa5b5204f39bdb4fbe67b0a112224a393ef10ad",
    "voci": 0
   },
+  "https://docreader.readspeaker.com/docreader/?cid=ccxos&lang=it_it&url=https://regione.puglia.it/documents/60013/10192486/DGR_774_2026_06_16_signed_signed.pdf/af9d0075-f549-5af7-1237-184c10d6c134?t=1781772371256": {
+   "anno": 2026,
+   "firma": "||4771",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "69437acb960aad1e9d04549fcdb43051ae800ecce98e073a3cf407f647c52138",
+   "voci": 0
+  },
+  "https://docreader.readspeaker.com/docreader/?cid=ccxos&lang=it_it&url=https://regione.puglia.it/documents/60013/9235368/AVVISO+09.01.2025_signed_signed.pdf/5218c906-1f29-841e-fdeb-4dc608440e57?t=1736504520124": {
+   "anno": 2025,
+   "firma": "||4777",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "bd6a9009e8a6b70329ba73463708c376c00f9e52afeaec1903b91545ef455a43",
+   "voci": 0
+  },
+  "https://docreader.readspeaker.com/docreader/?cid=ccxos&lang=it_it&url=https://regione.puglia.it/documents/60013/9625700/DGR_1022_2025_07_22_signed_signed.pdf/925fed94-1950-b0ab-3906-5f39d59c2799?t=1753353901741": {
+   "anno": 2025,
+   "firma": "||4768",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "0fd2faa9262b13cee95e3acc9e67ccde582acaffd2cb1dbce8d58630beb4d42d",
+   "voci": 0
+  },
   "https://regione.lazio.it/sites/default/files/2022-04/Tariffa-dei-prezzi-2022.pdf": {
    "anno": 2022,
    "firma": "\"6401c46a-a9e7a3\"|Fri, 03 Mar 2023 09:56:58 GMT|11134883",
@@ -525,6 +549,1238 @@
    "sha256": "b7cf36e5cfd99d82834a12459b3b8b8d275e1e940d66474af793bd7e6e8e0521",
    "voci": 42575
   },
+  "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 4.xlsx": {
+   "anno": 2026,
+   "firma": "\"37df4bdd509dd1:0\"|Wed, 01 Jul 2026 11:58:00 GMT|0",
+   "letto": "2026-12-19",
+   "regione": "marche",
+   "sha256": "148e55cf620f754047e461986918646bc91975563f8827cc6ebc7c19caabf9a4",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/1": {
+   "anno": 2026,
+   "firma": "||19353",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ab4a5d137a7fbdd98640d3996f24c16cda9459e3bae75357ad74c82efb61dc1d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/10749": {
+   "anno": 2026,
+   "firma": "||17364",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "f18ffa6b485ea45dea4202e4529333daeb7db272848c7e37ce99178035d29789",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/10837": {
+   "anno": 2026,
+   "firma": "||16905",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "f7d7360150f0259babb0be7d027fb742e8e2d7688ece9c906378dc520f88c7c7",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/10858": {
+   "anno": 2026,
+   "firma": "||15456",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "2d48b0995379cc80e6fd41e38c7762768c9972786954bc368d05a9448e3e9f5b",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/10886": {
+   "anno": 2026,
+   "firma": "||19194",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d8b390c5067f3bede4a1c49d31dbb8fba3343e7dcf4dd845e06c6feaa5114e3c",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/11040": {
+   "anno": 2026,
+   "firma": "||16499",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "f5c235b8fed027a8852d1dc9f15bb9ed9bb5a6029bd1d6b162c001e24c566256",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/11071": {
+   "anno": 2026,
+   "firma": "||35926",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "5e84c6884b580dd93d48909b5c6226ee5f23169261deb63683f49b179623b2b9",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/11113": {
+   "anno": 2026,
+   "firma": "||15579",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "0093fc6f7268a661514e162e65530ffb725838f99c734cf690ca2a7ec939600d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/11521": {
+   "anno": 2026,
+   "firma": "||15362",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ee508ff6c4b66e1465b1a44ba404a3789acf606001e6fbfed401c611211249d5",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/119": {
+   "anno": 2026,
+   "firma": "||16754",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ab8d1b71fe462503bf284a0e1954b8042d8a4e982dbbb820f5a027c95f7104fa",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/120": {
+   "anno": 2026,
+   "firma": "||15656",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "5804ae47b1adfceab4d45d93cadf8f7bf29b2d02d5a5373bfd2839fdcd8e876d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/12090": {
+   "anno": 2026,
+   "firma": "||17129",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "c6c5bccdffdeb09b9e8900b341a5b77782e8d7d74fd1b7edee67ae38d6bf2670",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/121": {
+   "anno": 2026,
+   "firma": "||24292",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "8e5a9e8038cc7b98ff3802c1bbcfca0e69563e661c91074b4f70f60d2c9093f0",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/122": {
+   "anno": 2026,
+   "firma": "||17502",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "9ad0ac13949a75696405a4cb449e56c2299533d8666dc6b0bdc44fb3ce76d98a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/123": {
+   "anno": 2026,
+   "firma": "||17011",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ecad8ab87e36866d415470d79ac6f8bb44abcfec6a10ce1dc898c6a59b6bdb7f",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/12552": {
+   "anno": 2026,
+   "firma": "||18475",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "fbeda96779b0607ad9a327f3a9be1eb7ae7416f3a719795b42cbb6f6256fd5e5",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/129": {
+   "anno": 2026,
+   "firma": "||24225",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "a164533582d5eefd011aad474db5c7d3fd0f21512fb20ecadb6a3ea420581b47",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/12909": {
+   "anno": 2026,
+   "firma": "||17841",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "9ab05e1ca93db1ef1d1d8f38ae8b312e26817ef86959a19d8a0e319be3bb5bd1",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/12910": {
+   "anno": 2026,
+   "firma": "||18512",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ce747b724985fc6ff3a2838f6569e767ec6d64dc1ad5c3f8d8ff4019e87634af",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/13021": {
+   "anno": 2026,
+   "firma": "||16518",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "61fffd9b6fdf132fed5cf2a41a761364b02d4bf3f6a925e27ba57c3e44141143",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/131": {
+   "anno": 2026,
+   "firma": "||17330",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "4c6b5b327002054ce85f166384b740f86032bf66a128a079d3242c1f50875ddc",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/1314": {
+   "anno": 2026,
+   "firma": "||15568",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "67d9c645df9709e481514a4692e1070d6c4fbf3e8ee24ffb665736f337653276",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/1315": {
+   "anno": 2026,
+   "firma": "||15571",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "f546100039bd9f0c30164e274f3007b367c55d5f11aa9f244ac0ccc79e63c8ef",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/1316": {
+   "anno": 2026,
+   "firma": "||15659",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "4613ddeb1cf65f1d4793f0ec749a8864e821b620686b421ac83fc49246058e84",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/1317": {
+   "anno": 2026,
+   "firma": "||15465",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "a2fa1b8ae9762cb60f7de19464957105324f288785f5be618c29ab3fd6bca6e5",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/1318": {
+   "anno": 2026,
+   "firma": "||15363",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "f04c403e09cc06e10bd1488c731e899a3cc843424499e7ca9702d63b2bbc5b07",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/13637": {
+   "anno": 2026,
+   "firma": "||17860",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "38d5e36252f84e06c224bcfc4343a0548f053cf3342f54551d21d442a97eb79e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/13767": {
+   "anno": 2026,
+   "firma": "||20160",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "df0f3a1f02ede58edafe4dc8d3db5e1cbbc3eee31af475b3b882ae7c66d50426",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/140": {
+   "anno": 2026,
+   "firma": "||20453",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "51ceab651bdd4b7f92b1e5732dbd8ab4c42b47ea41663815a6279ec6c3479bc4",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/141": {
+   "anno": 2026,
+   "firma": "||16661",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "50db47cfa174f958562ac1e6227ce57f9a705d2d8532c5f1aca73571e4b59a95",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/143": {
+   "anno": 2026,
+   "firma": "||16859",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "b6c74dc8e94a63a4c53ba58763eaf80654686b4989b633476c4ce8713be86cab",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/14700": {
+   "anno": 2026,
+   "firma": "||18344",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "36123574814748db4b135a2b9d9774e109918f2b8f07356f08c4d0607058be77",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/14767": {
+   "anno": 2026,
+   "firma": "||16905",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "b604140cb443c77a41f8e593a0956471c9913effc47b5cc2a5b1e82af1f68dbc",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/14769": {
+   "anno": 2026,
+   "firma": "||16254",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "bdfbd9c0e711c3b385181312df47f8c39e2ca2827e85c2bf53257d422374a576",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/14770": {
+   "anno": 2026,
+   "firma": "||14630",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "27efb6425a42c74b60c6037466aa47bebc58f407c298f4a5ee993f2a77c1c6ec",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/14773": {
+   "anno": 2026,
+   "firma": "||17278",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "696faa2a71298b6e3f638c4acb85e54a04fc33157f84f6ced9efed4d119c110f",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/152": {
+   "anno": 2026,
+   "firma": "||16893",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "5f789ea0ec04d8a9c4b41c690557ec7a63910b25eb7c095b80352b352df1b0d8",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/15202": {
+   "anno": 2026,
+   "firma": "||18422",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "a8f006ca60da89f0c5c9173ca04d8bef68be912cb98333459769242d0123ee87",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/15262": {
+   "anno": 2026,
+   "firma": "||17435",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d6453ec1443ad7679ce2896e3e96b613d0d2be4a855387ac1314fa518abfb982",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/15303": {
+   "anno": 2026,
+   "firma": "||17910",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "96ae84b06cf36141c0b0f76b7517619c7985ee8bd4291080d6d5ed642f0491db",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/15309": {
+   "anno": 2026,
+   "firma": "||18443",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "115d4a375dced0c504b215964e4b8c2e8d9388881d0c5ab5187408787e8fb1c7",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/154": {
+   "anno": 2026,
+   "firma": "||16251",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "4b9abcb782293d35fc5375c7e6a54fc8272e64c207400a5fa57b311c485a6d10",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/15989": {
+   "anno": 2026,
+   "firma": "||16350",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "9ca52c4820f1af6ee4c870f7bde83ef84b6e8ea2eaae58530e529fb373e7bb8e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/16306": {
+   "anno": 2026,
+   "firma": "||19255",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "be3458820ddf81518feca0178557f30719ab6a0908c28ff78051912be1cb713d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/16496": {
+   "anno": 2026,
+   "firma": "||18499",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "a026959ae15e3415374f6676390b44c20e4481f0bca6fcec2e62be4e2f7fe54e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/16558": {
+   "anno": 2026,
+   "firma": "||19378",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "6861c5821fb5af961a5a5867569b2049881c9f8937f8d2ca467121c5e30595ff",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/17": {
+   "anno": 2026,
+   "firma": "||16573",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "c2644b3b0206d2c824218becf4c01090d8b4a046d0364f3123f06767e0e1f552",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/17224": {
+   "anno": 2026,
+   "firma": "||18480",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "4f84f3471beee2b6cd70580895897862b6af43fd33e12ef7d9a8a1b60aaf8b0a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/17831": {
+   "anno": 2026,
+   "firma": "||18965",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "7a0c4fd7bdd186b6a52613a3fa151ff03d8960f6210cc4254a075a255c766aa7",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/17990": {
+   "anno": 2026,
+   "firma": "||17008",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "136958d03a9d81bbb9bc03069189bfae372bbc4b210f253b9e46df9582d3937e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/18029": {
+   "anno": 2026,
+   "firma": "||18282",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "a8785bcf1be58786ea3755197792e535aa6c436cf2dc8e043c986ac15bfae3d6",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/18139": {
+   "anno": 2026,
+   "firma": "||19138",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "25f00fd73b8be3437fa4904de69b8ac5d7504903d1f0c28354ba5244c161c35c",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/18220": {
+   "anno": 2026,
+   "firma": "||25127",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d48ec5edd8fc72e55df3056b9ef398d3a4cae93645c423a90305d330e03a9f61",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/18594": {
+   "anno": 2026,
+   "firma": "||17562",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "57204b7a37fda49b6615a4edc0ce60d2f845306b632fed4974c666b64a7f1d36",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/19254": {
+   "anno": 2027,
+   "firma": "||18057",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "45f6e101ce4db1912ee9de3d83fc06804e81759c5e38bae216c94eb6ee85351f",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/193": {
+   "anno": 2026,
+   "firma": "||16847",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "471f87c71c68605bff6afe8ad8664c883056a309b069deaf2d2c9bb40c270968",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/19323": {
+   "anno": 2026,
+   "firma": "||17176",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "7f5123914d92df42ca04ffc9aa7d2700135b76171b2f0cf7c7a16514dd968241",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/194": {
+   "anno": 2026,
+   "firma": "||18703",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "5108e48fcc984a7d421e7d989c615efdd8b2355c4df8ad6d71e34020ae672464",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/195": {
+   "anno": 2026,
+   "firma": "||15982",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "b5923d8064b15ed25a97eee00142b496bb8143fff6b3b6fac49e8ff4cde6df01",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/196": {
+   "anno": 2026,
+   "firma": "||16204",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "1f261a8982a6af5cacc529b60917f05fe3522c208bbb82ea1f7d6f74ba830064",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/19937": {
+   "anno": 2026,
+   "firma": "||16956",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "7b64ec5595e67eb14b4e4bd489a5fd1e5c85d83a1d198a2af34b77414d26fb6a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/2": {
+   "anno": 2026,
+   "firma": "||15636",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "e91d9bbf299a5f8904e566850242af65eb112e267556beae295e8251dbcda00d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/20065": {
+   "anno": 2026,
+   "firma": "||16332",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "7b91f23c84d17c0567ba7babfd156d3a8e3b723500bee5dde3739d2cd9d3549c",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/210": {
+   "anno": 2026,
+   "firma": "||16928",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "8de17c4c15ab2042f9a7c77b011ed0cdc37115468b48f2082bd2a9b3dc04bfc5",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/213": {
+   "anno": 2026,
+   "firma": "||19018",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "521741ee624f1502e687d5a0c5903ef84e56ec4af182e81ecc36f2aac73786c1",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/214": {
+   "anno": 2026,
+   "firma": "||16992",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "eea5ae43a42e325d9a38ac8c5bdd13d7caa69215e92c4503304241d9d46353e7",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/21648": {
+   "anno": 2026,
+   "firma": "||18957",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "8466543bca7b9a34e08eb6f33af7a39ec5e14e926d307e9018db26d197c0fb20",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/21743": {
+   "anno": 2026,
+   "firma": "||17420",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d242190bdef284b897a14fbde14d74f94265c9fdf52439e61e3ac608bd4f032d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/21881": {
+   "anno": 2026,
+   "firma": "||17379",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "b3b23e038807371281cc2915811a3996faaef17be2e27d67fa5c71682458570b",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/22171": {
+   "anno": 2026,
+   "firma": "||16839",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "88ca2b114904a2de9b8870c0593cd5cc381458d33082fe9a1f27f4b9247855b8",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/22199": {
+   "anno": 2026,
+   "firma": "||15161",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "023a01523ee76c8d0c21928a05a82beb3ef25def5f90175d80248581743abcc3",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/22257": {
+   "anno": 2026,
+   "firma": "||16733",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "9242c1a9583ab84d8e909276d783c15aed3ea5e781208367b47b70585817b586",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/223": {
+   "anno": 2026,
+   "firma": "||16685",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "9165653dcff3c6b46dd62a13a3e00dc88c853aa9aaa6835386022d495054c0db",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24": {
+   "anno": 2026,
+   "firma": "||15854",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "f074ddda886b05cc62348fefa8ae18bcf7bb363cb096b3d7f833b84957176411",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/251": {
+   "anno": 2026,
+   "firma": "||15021",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ed99c3b8af62f447db92ebc8b6716480220bf34459fbea17df4fb70fa135b104",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/254": {
+   "anno": 2026,
+   "firma": "||15092",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "011ffb08065505bde84cae7056d5519c639c666ad96dfdd3d0a299dd84b4f02a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/255": {
+   "anno": 2026,
+   "firma": "||15029",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "6f741429f4c224dee72289853dd5a836901bcdfc6a1955c9c3c5c4896928bc8a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/256": {
+   "anno": 2026,
+   "firma": "||15135",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "1ab9a1bdce73a8ccdbcba341db643ec41b2f67e2194be47160972fba664cb176",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/257": {
+   "anno": 2026,
+   "firma": "||15414",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "8f2e0ed31841c03c3890fae070a0287ea96ccde11d69c33f4d6681a3bd862368",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/258": {
+   "anno": 2026,
+   "firma": "||15098",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "fe87f0d9be12933735ffd1ab853daeec395a78ca48bc824337c3c342ee8b19c1",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/259": {
+   "anno": 2026,
+   "firma": "||15153",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "71ed494ead95d57da8998681f8f2cdba53cfcf34fdd9d1b82a211290e589dd8a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/26": {
+   "anno": 2026,
+   "firma": "||16707",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ea11d718d6dda7cbe5bbb467caadc69c6355e6d339ce673a6e5dbf64f166106c",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/260": {
+   "anno": 2026,
+   "firma": "||15159",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "6c4b04e43a683a3da4eb27b87b47bb9871a2a84467fdf60ce5a4cebceec7b44c",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/261": {
+   "anno": 2026,
+   "firma": "||15151",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "8d0b3ddcead911cfad97136a78e2173d5b5f0d2125d431239901073f0bb6f0e5",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/262": {
+   "anno": 2026,
+   "firma": "||15147",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "79c02bf910767ce1401d13d24b3b1073af6b335e4232cf8889150bb86bc9f9c6",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/263": {
+   "anno": 2026,
+   "firma": "||15156",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "87e5d78322db730db89e64297fddaf701275915b4cb3715c6cfc1e1af9195208",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/264": {
+   "anno": 2026,
+   "firma": "||15790",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "7e180f5c6d18c96bc7e5bc66737cab8d4d7c3174dfbf5eabafa180c7474d8151",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/265": {
+   "anno": 2026,
+   "firma": "||15150",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "6b8f075a22a0e94cde9dd6c907f8e3f36f639929e2ed748d712ea23be8310690",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/27": {
+   "anno": 2026,
+   "firma": "||19483",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "3212dee7a8e2b9829a2ca0633f9338b71f51ccf6920efd86e09d7f052b1db9bc",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/278": {
+   "anno": 2026,
+   "firma": "||18264",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "31dd66b072cf2ee924f131c19e0a68d7a94863bb6b20715a27dfc23e4a2f6f4d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/2894": {
+   "anno": 2026,
+   "firma": "||16224",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "c5f889f2e5e11b1fc15c555152765a62ff6f47195fd2e69c25c92730206abe97",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/29": {
+   "anno": 2026,
+   "firma": "||17156",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d27dae11a768b5949341bcf15b02c4d57dc5dd450938940e901a5439a954703a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/3": {
+   "anno": 2026,
+   "firma": "||14740",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "dd627282c1136c277bda87ed590affdef16fda64f7865c81cd456092620a95ce",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/30": {
+   "anno": 2026,
+   "firma": "||25923",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ab344aa958fe6dcef108745ff842eb07b1ac75a3a2cc8bbc246805660f5c133e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/31": {
+   "anno": 2026,
+   "firma": "||18459",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "c7c66e054d710be43e81bd872bbcfa5396fde1f73a972fd8600692f36eafd3b6",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/3300": {
+   "anno": 2026,
+   "firma": "||17147",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "fa903aff0e886b7ede6c9a4fa676cbb6c717ef96f6c9207c66b99b177f13a1b3",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/3383": {
+   "anno": 2026,
+   "firma": "||17197",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "f9d60d7709c3a8c8f4d2e59c3282b42e60a058eef5a6d24823ed22ee41ffdf1f",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/34": {
+   "anno": 2026,
+   "firma": "||17415",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "2f784ac481fffaa825909e7e4f56bd8657bfae502d7c6df4ab0721cf2506beaa",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/340": {
+   "anno": 2026,
+   "firma": "||17079",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "1b8b039b70060efe77da272911136cc84f8d88301d701025c8baba6300d96fb5",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/35": {
+   "anno": 2026,
+   "firma": "||16988",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "f4cc7daf8f32a792df9081941485fcd2f148724e344f7d0f7920e21b7983189f",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/354": {
+   "anno": 2026,
+   "firma": "||16530",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "9091a891db01c06b83222864bccb18c1e768ec38756cbf6649170ae01518ed41",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/355": {
+   "anno": 2026,
+   "firma": "||16554",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "fd2d4bf3ee9fdba13623bcddea5a454e86e9966eb2500ee587141a69ad1b3b56",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/3584": {
+   "anno": 2026,
+   "firma": "||15135",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "cf0256bf8527b5ca87080a56517019e3883e50e5e00162743e510053b7e8b994",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/36": {
+   "anno": 2026,
+   "firma": "||16749",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d3d83e5fe5b38209cb1514e511546e1f079dba23f0cbcfaface9def0acb7881a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/374": {
+   "anno": 2026,
+   "firma": "||14968",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "179a497276f8e49651d71d66952e83ec464f902883ccd4618ad3bf18bac92879",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/379": {
+   "anno": 2026,
+   "firma": "||18499",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "275b8ec15af657a71803404738128b5c5b5068eb80e6bb177b415919f98a38cb",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/3824": {
+   "anno": 2026,
+   "firma": "||17363",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "2f38434cad0d05adac86b89c5a7c594a9cc5151b8a552fecdc48932b7cf2659c",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/383": {
+   "anno": 2026,
+   "firma": "||16734",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "63b2e5bab64dab6d71a2a17ca03ee20f6e19fba8979bd2bf5a2c00c4cde2ce98",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/384": {
+   "anno": 2026,
+   "firma": "||16605",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "95233d63813da9140836e2d5e4a2b81131b50ef6aa0fe4df6d1f11ee32130c9a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/39": {
+   "anno": 2026,
+   "firma": "||18208",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "07508f4cfdfb4d56080b575686c902bc0ac5be9c2d1838a4c4b166a16859067b",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4": {
+   "anno": 2026,
+   "firma": "||15406",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "14a4db11c7fd055a9e907ee54517f34322ccb9d93a6ba663944d805f7a82f690",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/40": {
+   "anno": 2026,
+   "firma": "||16452",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "75a7ca72c19f570d7229d45bcb0f31e437c051a15cf3aa3f48edf4fb44a51d1b",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4130": {
+   "anno": 2026,
+   "firma": "||24257",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d3df970a1a2605cb6c6847cf8012256223fe0d56a9489af8ed1d6ca8a1f3021a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/42": {
+   "anno": 2026,
+   "firma": "||15851",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "6b56b13e160206c0a97cbd32a8417f175063af239dc67b4ca4b5f56d590da8ab",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/44": {
+   "anno": 2026,
+   "firma": "||15187",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "1eb5c2371b5f4beff8c1ab1fca3baef8d46bf9322414c063a554dcb488cad71d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/45": {
+   "anno": 2026,
+   "firma": "||15181",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "3d6442b88f793c9919a7a495f93b1e3832a9ab44524c3736c90fb73e6348959d",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/450": {
+   "anno": 2026,
+   "firma": "||17633",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "a3768624b53d1529082536b870c72734b7dfb6b4138555004f21261563b98d03",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4520": {
+   "anno": 2026,
+   "firma": "||17585",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "b1afd18960ed7b19c4c6cb7cc6952a7e402cad5c3d910fcaf0b201cb7fb4909e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/46": {
+   "anno": 2026,
+   "firma": "||15323",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d532ceb8e8773795bc0bc76ef5b88ba763956297787e9a0d49f6c0944c21fb78",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/47": {
+   "anno": 2026,
+   "firma": "||15149",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ddfbeda29648a4638bb81c82fed7ab679611191c8986e00a6a56d7d3786b640a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/48": {
+   "anno": 2026,
+   "firma": "||15353",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "3dad32674096e69cb6179c40b327787038d6bf33d21ad997deabc2b78bf45733",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/484": {
+   "anno": 2026,
+   "firma": "||14899",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "5bbce834824539495faf5538551b7ec7902dd86a73290c89499a01756446d6d1",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/49": {
+   "anno": 2026,
+   "firma": "||15340",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "2a6e9cc61ddac646bccda2ac2b4ebceb2e2e42ed1d594a67d30643321cf5e307",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/5": {
+   "anno": 2026,
+   "firma": "||15633",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "df27ae32277352010870953206a21e11bd34a8546521492f1184ff1d0ac0992e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/50": {
+   "anno": 2026,
+   "firma": "||15033",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "e0024fba6da91d1dea2cf3a290b6d25db400da816596efce77a3814c717be139",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/51": {
+   "anno": 2026,
+   "firma": "||15899",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "6ebab5ad3120ba3e9c2b7e609baccccf2289781d23a8f2f5813736d39d03953e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/52": {
+   "anno": 2026,
+   "firma": "||15271",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "953b1afb2bb217179af6ff096b02c39337853c1cc9e0888d1f8353d3e75388d7",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/53": {
+   "anno": 2026,
+   "firma": "||15371",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "bc7e3335382c340dacc7036e38cdc0fccd121845c685e1b6ca6366b7ce956bce",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/536": {
+   "anno": 2026,
+   "firma": "||16632",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "633e96877f83bf3ab82ee946a5c3c68f70c7a46061698fd0ff5ca2e5753c140e",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/540": {
+   "anno": 2026,
+   "firma": "||17261",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "315bde2450afd99d106fdc5b8d5fb2ab75f74769c643733fa73bf3319e9e33d4",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/55": {
+   "anno": 2026,
+   "firma": "||14953",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "05ab8f729ece54220f27985977c786e2dd7b7383ac1c571a08547a9bdc98b70c",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/578": {
+   "anno": 2026,
+   "firma": "||17405",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "d544c3396e0950a414a886cee8f881dc581e8e452536f83dd96578ce80649589",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/587": {
+   "anno": 2026,
+   "firma": "||17073",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "65e0eecb3b0457388a0df113cdd9c1e2b639eec47aa80948c05d90e3614d2e93",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/5930": {
+   "anno": 2026,
+   "firma": "||19335",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "47422dcf9327084c73cb4a93e8d0414a07b5f0df589e464c9362b68637c5997f",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/658": {
+   "anno": 2026,
+   "firma": "||18122",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "0f5c44ccf8e8d711b5e423ce59293147d35fbdca732f770aae17c66238226094",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/6823": {
+   "anno": 2026,
+   "firma": "||15626",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "8665cb5020b213125fa9cc40a317abe3020556dd4fc49efd88edb8156d583239",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/6867": {
+   "anno": 2026,
+   "firma": "||18527",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "172860fa2b6341a275ffb8719d230f203779ecbbe0bbaef4b0b25df9e7face0f",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/703": {
+   "anno": 2026,
+   "firma": "||18541",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "9a5e969c5b7d9df282ad46669dec69c9b6fb3a09b9946685476996a0661d5b1a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/7049": {
+   "anno": 2026,
+   "firma": "||18025",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "bb8d666d4586c6be737fd580195f187f984d331cd9c6bbc0c8fde4029db8a2a6",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/7363": {
+   "anno": 2026,
+   "firma": "||18459",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "4dde1efab076bcbea3bdb5a07b19285851535dac7686c222a2c9bfb2f4a8edea",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/775": {
+   "anno": 2026,
+   "firma": "||14498",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ab42ec9c4f324353614a14086d10ad7bc19acf8fb22ae519092feeea949cdaba",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/8363": {
+   "anno": 2026,
+   "firma": "||15159",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "dde025fbf8da11d0796afb12474b2db644fa43a1f48d74c1c715206605cd70ad",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/8549": {
+   "anno": 2026,
+   "firma": "||16072",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "49d8e6dc2cd474261a3043dab30cc412ae9c11b586f2133699bcb0534ae3a7de",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/8552": {
+   "anno": 2026,
+   "firma": "||16780",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "265409cbc65b65d2ff94b928c447e6a85ae1bfa3b07dca297c848a5acabefafd",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/8554": {
+   "anno": 2026,
+   "firma": "||15920",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "5570404adbfdde6e31cdae7c71f917cbea4c9f0b74c787bc1cd337986708d967",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/8556": {
+   "anno": 2026,
+   "firma": "||15773",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "583777e8835106fca4bb041a1310e47f9d48b4469e75ed4da4dd502b74b5cca2",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/8558": {
+   "anno": 2026,
+   "firma": "||16032",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "baa51bc0435f8745ef91602fe72f6119b6ae48fe35ade815a9f6f784c1f7352a",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/8965": {
+   "anno": 2026,
+   "firma": "||17994",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "3e4fe55ac2bbc06950064ee877248df55352eda76d67bf39b4d1965a3bc11f4c",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/9": {
+   "anno": 2026,
+   "firma": "||15779",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "30afaec728ed6fcaf832a95be1672b801b70e99077a3d52cc2f69cc329bc2782",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/9101": {
+   "anno": 2026,
+   "firma": "||18042",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "e01cde72eadb1e82ef4c41450f6d82092e8682f5840d67f9771c0d81cb5c8de8",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/9682": {
+   "anno": 2026,
+   "firma": "||17001",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "71ee0bf67f010b724a0be387d70ecd66efdb1e2068204f83337f99b7b0bd7ec2",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/9723": {
+   "anno": 2026,
+   "firma": "||15784",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "cb7e06661fd5f1c1b1e3c697311deb8d3ed7a6d9a4c0f08cc51b8e9abec29edf",
+   "voci": 0
+  },
+  "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/9897": {
+   "anno": 2026,
+   "firma": "||14882",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "741f1d9f685436fd2a9eef4bd3f32e6099439dbfb1ee0eb0b8dfbf4ed381fe64",
+   "voci": 0
+  },
   "https://www.regione.piemonte.it/web/media/40851/download": {
    "anno": 2023,
    "firma": "|Thu, 21 Mar 2024 10:19:38 GMT|167797",
@@ -541,6 +1797,14 @@
    "sha256": "d51dfe371b8433baa1ebf0bbda297a767e44a3a206c08624e6dae33e1e3882e1",
    "voci": 0
   },
+  "https://www.regione.puglia.it/documents/60013/9235368/AVVISO+09.01.2025_signed_signed.pdf/5218c906-1f29-841e-fdeb-4dc608440e57?t=1736504520124": {
+   "anno": 2025,
+   "firma": "|Fri, 10 Jan 2025 10:22:00 GMT|628923",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "09a1fb1747d5dc56d8737cb9a9791674330888961a385bdef29944dbde096d23",
+   "voci": 0
+  },
   "https://www.regione.sicilia.it/system/files/2026-03/DA_3_Gab_proroga%20prezzario%20per%20l%27anno%202026_2.pdf": {
    "anno": 2026,
    "firma": "|Mon, 30 Mar 2026 10:41:27 GMT|787001",
@@ -548,6 +1812,94 @@
    "regione": "sicilia",
    "sha256": "ae6b63693df4aa1e7b6676210454f74234c409719beb7c49f680ae6544c372fd",
    "voci": 0
+  },
+  "https://www.regione.toscana.it/documents/d/guest/faq-prezzario-lavori-2025-1-pdf": {
+   "anno": 2025,
+   "firma": "|Fri, 22 Aug 2025 10:03:56 GMT|224650",
+   "letto": "2026-12-19",
+   "regione": "toscana",
+   "sha256": "69c2cf7b5c486e46c7738b80825c617617f3c0170b165458f62b2db21f95a26c",
+   "voci": 0
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/DD_8793_03_09_2026/da945523-31eb-4416-90e1-0e3121d2ae76": {
+   "anno": 2026,
+   "firma": "|Fri, 11 Sep 2026 08:09:57 GMT|156251",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "ae657e2f80b86e799816924f2b3b1fb8e622807d293a491b6d20e57245f08b6c",
+   "voci": 0
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13+-+Refusi+stampa.xlsx/307f8e29-7387-43c2-87ba-cc60cb1073ce": {
+   "anno": 2025,
+   "firma": "|Fri, 11 Sep 2026 08:06:43 GMT|916334",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "88eff2af9a1c5649300f8f1ee2422384f10abd6a3a898ca079eceb31d8c8ee21",
+   "voci": 0
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+1+a+13.xlsx/7a5c6cab-c19a-4bc2-b47a-b8dd4c0f188f": {
+   "anno": 2025,
+   "firma": "|Mon, 27 Apr 2026 14:57:43 GMT|916045",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "1155307581826f0039bbad14a9f71575241a31ba525af6b869a2cbcb47e6a4c2",
+   "voci": 0
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21+-+Refusi+stampa.xlsx/fbfa8982-e216-4aba-aa6c-bd4694765851": {
+   "anno": 2025,
+   "firma": "|Fri, 11 Sep 2026 08:06:41 GMT|600419",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "b9cde80689524a55a0344457d8adb237fd60a57151a3dee585620f573cd81c4b",
+   "voci": 0
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Capitoli+da+14+a+21.xlsx/7430980b-2c21-4bb5-be9d-f0024871ae88": {
+   "anno": 2025,
+   "firma": "|Mon, 27 Apr 2026 14:57:43 GMT|599958",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "dc45e290111721f962325089a1b415c2bbcbb992558e8982a2a914d6ceea2f8c",
+   "voci": 0
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Elenco+regionale+dei+prezzi+2025+-+Costi+della+sicurezza.xlsx/204e2971-9b19-4095-9849-67d0ec3319ce": {
+   "anno": 2025,
+   "firma": "|Wed, 29 Apr 2026 06:47:47 GMT|91945",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "93ed700f1675f084f371ebf40539ef5df98ee144cb049b1a232ed0db94b05a11",
+   "voci": 0
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Elenco_Prezzi_2025_Testo_Coordinato.pdf/572ccede-d528-4a35-888b-5e8814b3dba7": {
+   "anno": 2025,
+   "firma": "|Fri, 11 Sep 2026 08:15:49 GMT|35468959",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "c2f9b3520faec6b9e929efaca6f9ac3cbc1117b0358f6abeee3d47b9738b4d7a",
+   "voci": 26
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Noli.pdf/373d3e9b-38d1-47b2-994c-42b4d55ab139": {
+   "anno": 2026,
+   "firma": "|Thu, 18 Jun 2026 08:13:15 GMT|94102",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "2522bb36774c80acc55576ebf59c60feb3274c51cd7db9a97798dc1e2b1d36fe",
+   "voci": 16
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Prezzi+elementari.pdf/d7fe8c13-0a54-4ff8-acf5-5274b1a6173e": {
+   "anno": 2026,
+   "firma": "|Thu, 18 Jun 2026 08:01:12 GMT|1771266",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "8e14fd9d5a04c7839c5605d455c7af5dd1425a9faa7ba95787868829848251c1",
+   "voci": 0
+  },
+  "https://www.regione.umbria.it/documents/18/2335454/Supplemento+ordinario+n.+2+al+BUR+n.+12+del+18+marzo+2026/a1d05f4e-5d30-4319-9b2e-99f9b23153c0": {
+   "anno": 2026,
+   "firma": "|Fri, 20 Mar 2026 10:40:21 GMT|39768400",
+   "letto": "2026-12-19",
+   "regione": "umbria",
+   "sha256": "b79835c597a80f9f34a6939ee86de0a9ff81c5a679ca8c3d0128f0f0db19f82c",
+   "voci": 26
   }
  },
  "regioni": {
@@ -658,6 +2010,19 @@
    },
    "edizione_corrente": 2026
   },
+  "umbria": {
+   "2025": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 26
+   },
+   "2026": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 42
+   },
+   "edizione_corrente": 2026
+  },
   "veneto": {
    "2025": {
     "aggiornato": "2026-12-19",
@@ -672,5 +2037,5 @@
    "edizione_corrente": 2026
   }
  },
- "ultimo_controllo": "2026-12-19T12:39:58+00:00"
+ "ultimo_controllo": "2026-12-19T16:16:53+00:00"
 }
