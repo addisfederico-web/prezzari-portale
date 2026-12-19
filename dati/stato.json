@@ -89,6 +89,14 @@
    "sha256": "6f1a38cfb53a8e228241ecb62b06bf3a5b5d039a60b3ece400e7b20ab29c0bc0",
    "voci": 5503
   },
+  "https://cloud.urbi.it/urbi/progs/urp/fecore02.sto?DOCORE_testata=51191827&DOCORE_versione=1&FNSTR=FNYNHFTP_B___EDTXWO_PFEUWT_MIXWA_LAPGZWTYHUB_RXKBDXOPA_OAK_TWYUJDGQA.OML.J7P&DB_NAME=l1200158&ContestoChk=DE": {
+   "anno": 2026,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "molise",
+   "sha256": "ce3c71e8a1ffe8e0ab2f289b5232da6a46cf0c5171685d21312b79b4cac5e40d",
+   "voci": 12473
+  },
   "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/74f9bfe5-39d0-49d2-bec8-f21a89eda91b/determinazione-ser-n.-44012-del-17-ottobre-2024.pdf": {
    "anno": 2024,
    "firma": "W/\"0\"||195088",
@@ -136,6 +144,46 @@
    "regione": "toscana",
    "sha256": "f0155bd0006c5a0e3ab373bfcb693fba407df6364af510f0d607fabe1fe44be4",
    "voci": 24726
+  },
+  "https://drive.usercontent.google.com/download?id=1HC-JGsSP7y_J7aw51WtcvqWInee3qaAZ&export=download&confirm=t": {
+   "anno": 2026,
+   "firma": "|Thu, 18 Jun 2026 08:19:19 GMT|11747700",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "d845fada64c636c73a95874ee4c43e8b13532216ceede6c42c9e4b65eb84ef05",
+   "voci": 18536
+  },
+  "https://drive.usercontent.google.com/download?id=1KjqU1GiUNVdlLflFPHqTc7YL4ts8qZr-&export=download&confirm=t": {
+   "anno": 2025,
+   "firma": "|Thu, 09 Jan 2025 15:29:43 GMT|628923",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "09a1fb1747d5dc56d8737cb9a9791674330888961a385bdef29944dbde096d23",
+   "voci": 0
+  },
+  "https://drive.usercontent.google.com/download?id=1bz8DKTpEM0-LhXZzchu9fFTSpCv9Hqwl&export=download&confirm=t": {
+   "anno": 2025,
+   "firma": "|Wed, 15 Jan 2025 10:07:27 GMT|11389619",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "0479a9588721baa7b95f6e23fb59b223943778ff327ca609cf9df733aa19ed48",
+   "voci": 16512
+  },
+  "https://drive.usercontent.google.com/download?id=1fii9JpLLhMIKT4aM0Z-q1Gb3Hwg-bLJk&export=download&confirm=t": {
+   "anno": 2025,
+   "firma": "|Thu, 24 Jul 2025 10:15:02 GMT|201045",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "b07254c55d91c09514da0ee6f5d2322fe2028bc5bad2f25ba67acffe4d8f3ea4",
+   "voci": 0
+  },
+  "https://drive.usercontent.google.com/download?id=1g21JbNwaxjOOsRrepklBgBKJV-OZK9vI&export=download&confirm=t": {
+   "anno": 2025,
+   "firma": "|Thu, 24 Jul 2025 10:14:36 GMT|11066952",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "7f3394ddc8fca945a745aa6cfc6cf021174571adedf1e3df1ebca1bc72568c66",
+   "voci": 16512
   },
   "https://regione.lazio.it/sites/default/files/2022-04/Tariffa-dei-prezzi-2022.pdf": {
    "anno": 2022,
@@ -285,6 +333,21 @@
    "regione": "piemonte",
    "sha256": "c622a65887406b407160ed6fec488a442c5b027dfeb7e98dfcb5f7bcef82fa71",
    "voci": 0
+  },
+  "https://www.regione.basilicata.it/wp-content/uploads/2026/08/INFRA_Allegato-A_Prezzario-2026-nuovo.pdf": {
+   "anno": 2026,
+   "firma": "|Tue, 18 Aug 2026 09:08:35 GMT|13041652",
+   "letto": "2026-12-19",
+   "regione": "basilicata",
+   "sha256": "b0014b57ba625985db8dc609250fa9172a8162c7857fec4fb4b41f5d4eaef856"
+  },
+  "https://www.regione.basilicata.it/wp-content/uploads/2026/08/INFRA_Prezzario_Regionale_Basilicata_2026-nuovo.xml": {
+   "anno": 2026,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "basilicata",
+   "sha256": "4461631f1507a9f85be9180496bc93d74012c29bd94e92ae04f954ec60661da9",
+   "voci": 18685
   },
   "https://www.regione.calabria.it/wp-content/uploads/2024/10/prezzario2024.pdf": {
    "anno": 2024,
@@ -565,6 +628,14 @@
    "sha256": "d51dfe371b8433baa1ebf0bbda297a767e44a3a206c08624e6dae33e1e3882e1",
    "voci": 0
   },
+  "https://www.regione.puglia.it/documents/60013/9235368/AVVISO+09.01.2025_signed_signed.pdf/5218c906-1f29-841e-fdeb-4dc608440e57?t=1736504520124": {
+   "anno": 2025,
+   "firma": "|Fri, 10 Jan 2025 10:22:00 GMT|628923",
+   "letto": "2026-12-19",
+   "regione": "puglia",
+   "sha256": "09a1fb1747d5dc56d8737cb9a9791674330888961a385bdef29944dbde096d23",
+   "voci": 0
+  },
   "https://www.regione.sicilia.it/system/files/2026-03/DA_3_Gab_proroga%20prezzario%20per%20l%27anno%202026_2.pdf": {
    "anno": 2026,
    "firma": "|Mon, 30 Mar 2026 10:41:27 GMT|787001",
@@ -619,6 +690,102 @@
    "regione": "umbria",
    "sha256": "93ed700f1675f084f371ebf40539ef5df98ee144cb049b1a232ed0db94b05a11",
    "voci": 423
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=119265": {
+   "anno": 2025,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "ac0b4fe5607a2191a3ef63d2f091b288f91f18488353e61c04f3b73e2470c796",
+   "voci": 3488
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=119266": {
+   "anno": 2025,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "4920ca906b21da46852c4ab025554138dd836ebb2e24a7b17e837254f525eb0a",
+   "voci": 0
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=119267": {
+   "anno": 2025,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "8676ce6e3bed705285e2eda4e6c2fa21607e7374579e10d725ad2d5725978122",
+   "voci": 1229
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=119268": {
+   "anno": 2025,
+   "firma": "||231085",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "5717d39192fb4ee959ff85295c7535636aa0bb31d01522f96e6181e169b9605e",
+   "voci": 0
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=119269": {
+   "anno": 2025,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "997a6f701fa0f3a3b0081d209378b1f8ac743dcf4b48ee0a473b7205d58f221b",
+   "voci": 1189
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=119270": {
+   "anno": 2025,
+   "firma": "||172335",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "19c84d9ed66365b77499c488631b2a81c245aa661c3b9f096f6648e657a7a076",
+   "voci": 36
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=126853": {
+   "anno": 2026,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "e05936bcbde40fbca2186f71c14575b7dd8c5f522ae1a507b79b1b5dd2049823",
+   "voci": 3435
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=126854": {
+   "anno": 2026,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "6d9549c30571538648cb40c6a04e2e1a2bfe706c0be2c5a1ea9b45b7866d1b7b",
+   "voci": 0
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=126855": {
+   "anno": 2026,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "67f39b621a554417385fda7473a38954bf63ae1e4bcf645a7462f8b945e06f39",
+   "voci": 1229
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=126856": {
+   "anno": 2026,
+   "firma": "||233213",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "965c018b7d14deb3b26fe7801dc7700bd0a9224a38d166686070fb1a74f8dfbf",
+   "voci": 0
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=126857": {
+   "anno": 2026,
+   "firma": "||0",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "b3a9e6a37c58edd5383790ec6e560d2a809a62e956533ca5305597216fb0795e",
+   "voci": 832
+  },
+  "https://www.regione.vda.it/allegato.aspx?pk=126858": {
+   "anno": 2026,
+   "firma": "||168151",
+   "letto": "2026-12-19",
+   "regione": "valle_d_aosta",
+   "sha256": "cabea731a430577cd36288fcc2148a8a2d2afb4d948af3c3ffea14cfe91c08e3",
+   "voci": 0
   }
  },
  "regioni": {
@@ -627,6 +794,14 @@
     "aggiornato": "2026-12-19",
     "lettore": 4,
     "voci": 8593
+   },
+   "edizione_corrente": 2026
+  },
+  "basilicata": {
+   "2026": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 17094
    },
    "edizione_corrente": 2026
   },
@@ -703,6 +878,27 @@
    },
    "edizione_corrente": 2026
   },
+  "molise": {
+   "2026": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 12473
+   },
+   "edizione_corrente": 2026
+  },
+  "puglia": {
+   "2025": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 23052
+   },
+   "2026": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 18536
+   },
+   "edizione_corrente": 2026
+  },
   "sardegna": {
    "2025": {
     "aggiornato": "2026-12-19",
@@ -758,6 +954,19 @@
    },
    "edizione_corrente": 2025
   },
+  "valle_d_aosta": {
+   "2025": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 5912
+   },
+   "2026": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 5495
+   },
+   "edizione_corrente": 2026
+  },
   "veneto": {
    "2025": {
     "aggiornato": "2026-12-19",
@@ -772,5 +981,5 @@
    "edizione_corrente": 2026
   }
  },
- "ultimo_controllo": "2026-12-19T18:07:50+00:00"
+ "ultimo_controllo": "2026-12-19T20:08:55+00:00"
 }
