@@ -1,0 +1,29 @@
+name: Diagnosi prezzari
+
+# Strumento di controllo: stampa nel log cosa c'è dietro uno o più indirizzi, scaricati dalla rete di GitHub.
+on:
+  workflow_dispatch:
+    inputs:
+      indirizzi:
+        description: "Indirizzi separati da spazio"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  diagnosi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+          pip install -r requirements.txt
+      - env:
+          INDIRIZZI: ${{ inputs.indirizzi }}
+        run: python diagnosi.py $INDIRIZZI
