@@ -149,11 +149,61 @@ def e_file(href: str) -> bool:
         or "servebinary" in href.lower() or "serveblob" in href.lower() or "/documents/" in href.lower()
 
 
+def file_da_ckan(c: dict) -> list[dict]:
+    """Portali open data CKAN (Toscana: dati.toscana.it, un dataset per anno «prezzario-lavori-AAAA», un file per
+    provincia). Prende la risorsa indicata (es. Firenze, CSV) di ogni anno."""
+    out = []
+    r = get(f"{c['base']}/api/3/action/package_search?q=name:{c['pacchetti']}*&rows=50")
+    if r is None:
+        return out
+    for pk in r.json().get("result", {}).get("results", []):
+        m = re.fullmatch(re.escape(c["pacchetti"]) + r"(20\d\d)", pk.get("name", ""))
+        if not m:
+            continue
+        for ris in pk.get("resources", []):
+            if c["risorsa"].lower() in (ris.get("name") or "").lower() \
+                    and (ris.get("format") or "").upper() == c["formato"].upper():
+                out.append({"url": ris["url"], "testo": ris.get("name") or "", "anno": int(m.group(1))})
+    return out
+
+
+def file_cartella_drive(url: str, profondita: int = 1) -> list[dict]:
+    """File di una cartella pubblica di Google Drive (e delle sue sottocartelle), con il link di download diretto.
+    La pagina della cartella elenca ogni elemento con data-id e un'etichetta «nome Tipo Shared»."""
+    r = get(url)
+    if r is None:
+        return []
+    out = []
+    for m in re.finditer(r'data-id="([A-Za-z0-9_-]{20,})"', r.text):
+        pezzo = r.text[m.end():m.end() + 6000]
+        e = re.search(r'aria-label="([^"]+?) (Shared folder|PDF|Microsoft Excel|Compressed Archive|XML|Unknown File|'
+                      r'Text|Binary File|Google Sheets)[^"]*"', pezzo)
+        if not e:
+            continue
+        nome, tipo = html_unescape(e.group(1)), e.group(2)
+        if tipo == "Shared folder":
+            if profondita > 0:
+                out += file_cartella_drive(f"https://drive.google.com/drive/folders/{m.group(1)}", profondita - 1)
+            continue
+        u = f"https://drive.usercontent.google.com/download?id={m.group(1)}&export=download&confirm=t"
+        if all(x["url"] != u for x in out):
+            out.append({"url": u, "testo": nome})
+    return out
+
+
+def html_unescape(t: str) -> str:
+    import html
+    return html.unescape(t)
+
+
 def trova_file(cfg: dict) -> list[dict]:
     """Restituisce i file candidati con il testo del link e l'anno dell'edizione."""
     trovati: dict[str, dict] = {}
     for u in cfg.get("file", []):
         trovati[u] = {"url": u, "testo": Path(urlparse(u).path).name, "anno": anno_in(u)}
+    if cfg.get("ckan"):
+        for f in file_da_ckan(cfg["ckan"]):
+            trovati.setdefault(f["url"], f)
     da_visitare = [(p, 0) for p in pagine_da_provare(cfg.get("pagine", []))]
     visti = set()
     while da_visitare:
@@ -181,6 +231,13 @@ def trova_file(cfg: dict) -> list[dict]:
                 continue
             testo = " ".join(a.get_text(" ").split())
             tl = (testo + " " + href).lower()
+            if "drive.google.com/drive/folders/" in href:  # Puglia: il prezzario è in una cartella Google Drive
+                for f in file_cartella_drive(href):
+                    if any(w in f["testo"].lower() for w in PAROLE_FILE_SCARTATE):
+                        continue
+                    f["anno"] = anno_in(f["testo"]) or anno_in(testo) or anno_pagina
+                    trovati.setdefault(f["url"], f)
+                continue
             if e_file(href):
                 scarta = [w for w in PAROLE_FILE_SCARTATE if w in tl]
                 if scarta and not (scarta == ["analisi"] and re.search(r"elenco (articoli|prezzi)", testo.lower())):
@@ -234,7 +291,8 @@ def numero(v) -> float | None:
 
 
 CHIAVI = {
-    "codice": ("codice completo", "codice voce", "codice", "cod.", "cod ", "tariffa", "n. prezzo", "articolo", "id"),
+    "codice": ("codice completo", "codice voce", "codice", "cod.", "cod ", "tariffa", "n. prezzo", "numero d'ordine",
+               "n. d'ordine", "n. ordine", "n.ord", "articolo", "id"),
     "descrizione": ("descrizione", "declaratoria", "denominazione", "descr", "testo"),
     "unita": ("u.m", "um", "unità", "unita", "misura", "u. m."),
     "prezzo": ("prezzo", "importo", "euro", "€", "valore", "costo"),
@@ -254,12 +312,14 @@ def _colonne(intest: list[str]) -> dict[str, int] | None:
                     pos[campo] = n
                     return
 
-    cerca("codice", CHIAVI["codice"])
+    cerca("codice", CHIAVI["codice"], ("descrizione", "declaratoria"))
     cerca("prezzo", ("prezzo", "importo", "euro", "€", "valore", "costo"),
           ("sicurezza", "manodopera", "mano d", "incidenza", "%", "senza", "lettere", "s.g.", "netto"))
     cerca("unita", CHIAVI["unita"])
     cerca("descrizione", CHIAVI["descrizione"] + ("articolo", "voce"))
     cerca("capitolo", ("sottocapitolo", "capitolo", "categoria"))
+    if low[pos.get("descrizione", -1)] in ("articolo", "sottovoce") if "descrizione" in pos else False:
+        cerca("voce", ("voce",))  # Toscana: «Voce» (testo principale) + «Articolo» (variante)
     if "descrizione" in pos and "prezzo" in pos:
         return pos
     return None
@@ -282,6 +342,9 @@ def da_tabella(righe, origine: str) -> list[dict]:
             j = pos.get(campo)
             return r[j] if j is not None and j < len(r) else None
         desc = " ".join(str(cella("descrizione") or "").split())
+        if "voce" in pos and cella("voce"):
+            voce = " ".join(str(cella("voce")).split())
+            desc = f"{voce} - {desc}" if desc and desc not in voce else voce
         prezzo = numero(cella("prezzo"))
         if "capitolo" in pos and cella("capitolo"):
             capitolo = " ".join(str(cella("capitolo")).split())
@@ -331,7 +394,8 @@ def leggi_csv(b: bytes, nome: str) -> list[dict]:
         except UnicodeDecodeError:
             continue
     sep = max((";", ",", "\t", "|"), key=lambda s: t[:5000].count(s))
-    return da_tabella(csv.reader(io.StringIO(t), delimiter=sep), nome)
+    csv.field_size_limit(10_000_000)
+    return da_tabella(csv.reader(io.StringIO(t, newline=""), delimiter=sep), nome)
 
 
 def leggi_xml(b: bytes, nome: str) -> list[dict]:
@@ -482,6 +546,10 @@ RE_LETTERE = re.compile(r"^[a-zàèéìòù]+/\d{2}$", re.I)  # prezzo in letter
 RE_PREZZO_MEZZO = re.compile(
     rf"(?:^|\s{{2,}})(?P<um>{UNITA})\s{{2,}}(?:€\s*+)?(?P<prezzo>\d{{1,3}}(?:\.\d{{3}})*,\d{{2,4}}|\d+,\d{{2,4}})\s*+€"
     rf"(?:\s++(?:€\s*+)?[\d.,]++(?:\s*+%)?(?:\s*+€)?){{1,4}}\s*$", re.I)
+# Puglia e simili: «m²   € 12,24   0.00   0.00  100.00» (prezzo e poi le percentuali di attrezzature, prodotti, manodopera)
+RE_PREZZO_PERC = re.compile(
+    rf"(?:^|\s{{2,}})(?P<um>{UNITA})\s{{2,}}€\s*+(?P<prezzo>\d{{1,3}}(?:\.\d{{3}})*,\d{{2,4}}|\d+,\d{{2,4}})"
+    rf"(?:\s++\d{{1,3}}\.\d{{2}}){{1,4}}\s*$", re.I)
 RE_COD_NUMERICO = re.compile(r"^(?P<cod>\d{1,3}(?:\.[A-Z0-9]{1,6}){2,7})(?=\s|$)")
 RE_SCHEDA = re.compile(r"^(codice regionale|codice|voce|articolo|unit[àa] di misura|prezzo)\s*:?\s+(.*)$", re.I)
 
@@ -528,6 +596,8 @@ def voci_da_testo(testo: str, nome: str) -> list[dict]:
     a fine riga; il codice sta all'inizio della stessa riga, o della riga prima (voce con descrizione lunga),
     o è spezzato su due righe ("VEN26-" e sotto "01.09.03.00"). Le sotto-voci (a, b, c) prendono il titolo
     della voce madre."""
+    # Molise: il prefisso dell'edizione sta in una colonna a parte («MOL26_   A02117a»): si riunisce al codice
+    testo = re.sub(r"(?m)^(\s*[A-Z]{2,5}\d{2}_)\s+(?=[A-Z]\d{3,6}[a-z]?\b)", r"\1", testo)
     grezze = [r.strip() for r in testo.splitlines()]  # gli spazi lunghi separano le colonne
     righe = [" ".join(r.split()) for r in grezze]
     voci = []
@@ -541,7 +611,8 @@ def voci_da_testo(testo: str, nome: str) -> list[dict]:
         if i in usate:
             continue
         mcap = re.match(r"^\d+(?:\.\d+)+\.?\s+(?:[A-Z0-9]{1,6}\s+-\s+)?(.{5,150})$", r)
-        if mcap and not RE_PREZZO_FINE.search(grezze[i]) and not RE_PREZZO_MEZZO.search(grezze[i]):
+        if mcap and not RE_PREZZO_FINE.search(grezze[i]) and not RE_PREZZO_MEZZO.search(grezze[i]) \
+                and not RE_PREZZO_PERC.search(grezze[i]):
             capitolo, prima = mcap.group(1).strip(), []  # titolo di sezione ("1.2.15. A90 - Armatura ...")
             continue
         if r in ("FINALE", "PREZZO FINALE") or re.fullmatch(r"\d+\s+\[.*\]", r) \
@@ -576,7 +647,7 @@ def voci_da_testo(testo: str, nome: str) -> list[dict]:
             if aggiunte:
                 resto = re.sub(r"(\s{2,}\S+\s+(?:€\s*)?[\d.,]+)\s*$", lambda m: " " + " ".join(aggiunte) + m.group(1),
                                resto) if RE_PREZZO_FINE.search(resto) else resto + " " + " ".join(aggiunte)
-        mp = RE_PREZZO_FINE.search(resto) or RE_PREZZO_MEZZO.search(resto)
+        mp = RE_PREZZO_FINE.search(resto) or RE_PREZZO_MEZZO.search(resto) or RE_PREZZO_PERC.search(resto)
         if mp:
             prezzo = numero(mp.group("prezzo"))
             desc = " ".join(resto[:mp.start()].split()).strip(" -–:")
@@ -615,8 +686,26 @@ def voci_da_testo(testo: str, nome: str) -> list[dict]:
     return voci
 
 
+def togli_firma(b: bytes) -> bytes | None:
+    """File firmati digitalmente (.p7m, CAdES): estrae il documento contenuto. La firma non viene verificata:
+    serve solo il contenuto, che è comunque scaricato dal sito ufficiale."""
+    with tempfile.TemporaryDirectory() as d:
+        src, out = Path(d) / "f.p7m", Path(d) / "f.out"
+        src.write_bytes(b)
+        for forma in ("DER", "PEM"):
+            r = subprocess.run(["openssl", "cms", "-verify", "-noverify", "-inform", forma, "-in", str(src),
+                                "-out", str(out)], capture_output=True)
+            if r.returncode == 0 and out.exists() and out.stat().st_size:
+                return out.read_bytes()
+    return None
+
+
 def leggi(b: bytes, nome: str) -> list[dict]:
     n = nome.lower().split("?")[0]
+    if (n.endswith(".p7m") or b[:2] in (b"\x30\x80", b"\x30\x82", b"\x30\x83")) and b[:4] != b"%PDF":
+        interno = togli_firma(b)
+        if interno:
+            return leggi(interno, re.sub(r"\.p7m$", "", nome, flags=re.I))
     if b[:4] == b"%PDF" or n.endswith(".pdf"):
         return leggi_pdf(b, nome)
     if b[:2] == b"PK" and b[:80].find(b"opendocument") >= 0:

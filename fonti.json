@@ -14,9 +14,17 @@
  "basilicata": {
   "nome": "Basilicata",
   "pagine": [
-   "https://www.regione.basilicata.it/prezzario-regionale/"
+   "https://www.regione.basilicata.it/?temi-im=ufficio-edilizia-pubblica-sociale-e-opere-pubbliche/prezzario-regionale-2026"
   ],
-  "file": []
+  "file": [],
+  "escludi": [
+   "Tassonomie",
+   "Analisi",
+   "Risorse Elementari",
+   "DGR",
+   "Deliberazione",
+   "uploads/2026/07/"
+  ]
  },
  "bolzano": {
   "nome": "Provincia di Bolzano",
@@ -88,9 +96,17 @@
  "molise": {
   "nome": "Molise",
   "pagine": [
-   "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/11521"
+   "https://cloud.urbi.it/urbi/progs/urp/ur2DE001.sto?StwEvent=101&DB_NAME=l1200158&IdDelibere=142312"
   ],
-  "file": []
+  "file": [],
+  "escludi": [
+   "Certificato",
+   "Testo 2026",
+   "Relazione",
+   "Allegato A",
+   "P7M=S"
+  ],
+  "_nota": "Delibera 2026 sull'albo online (urbi): allegati firmati .p7m, si usa l'Allegato B (elenco prezzi). Pagina presa dall'elenco dei prezzari regionali dell'ANCE (ance.it/prezzari-regionali): aggiornare ogni anno."
  },
  "piemonte": {
   "nome": "Piemonte",
@@ -105,7 +121,17 @@
   "pagine": [
    "https://www.regione.puglia.it/it/web/territorio-mobilita-e-infrastrutture/elenco-prezzi-opere-pubbliche"
   ],
-  "file": []
+  "file": [],
+  "escludi": [
+   "tassonomia",
+   "Allegato D",
+   "Allegato E",
+   "Allegato A_",
+   "Allegato C",
+   "DGR_",
+   "readspeaker"
+  ],
+  "_nota": "Il prezzario 2026 è in una cartella Google Drive linkata dalla pagina: si usa l'Allegato B (PDF)."
  },
  "sardegna": {
   "nome": "Sardegna",
@@ -119,14 +145,22 @@
   "pagine": [
    "https://www.regione.sicilia.it/la-regione-informa/proroga-prezzario-unico-regionale-lavori-pubblici-l-anno-2026-2"
   ],
-  "file": []
+  "file": [
+   "https://www.regione.sicilia.it/system/files/2026-09/prezzario_2024.xls"
+  ],
+  "_nota": "Per il 2026 vale ancora il prezzario 2024 (proroga con D.A. 03/Gab del 06/03/2026)."
  },
  "toscana": {
   "nome": "Toscana",
-  "pagine": [
-   "https://www.regione.toscana.it/-/prezzario-dei-lavori-2026-della-toscana"
-  ],
-  "file": []
+  "pagine": [],
+  "file": [],
+  "ckan": {
+   "base": "https://dati.toscana.it",
+   "pacchetti": "prezzario-lavori-",
+   "risorsa": "Firenze",
+   "formato": "CSV"
+  },
+  "_nota": "Prezzario per provincia sugli open data della Regione (dati.toscana.it): si usa Firenze. Le province differiscono di poco."
  },
  "trento": {
   "nome": "Provincia di Trento",
@@ -140,14 +174,26 @@
   "pagine": [
    "https://www.regione.umbria.it/opere-pubbliche/edizione-in-vigore"
   ],
-  "file": []
+  "file": [],
+  "escludi": [
+   "Supplemento ordinario",
+   "Noli",
+   "Prezzi elementari",
+   "DD_",
+   "Testo_Coordinato",
+   "Analisi"
+  ]
  },
  "valle_d_aosta": {
   "nome": "Valle d'Aosta",
   "pagine": [
-   "https://www.regione.vda.it/operepubbliche/default_i.aspx"
+   "https://www.regione.vda.it/operepubbliche/prezziario/elenco_prezzi_2026_i.aspx"
   ],
-  "file": []
+  "file": [],
+  "escludi": [
+   "DGR",
+   "Errata"
+  ]
  },
  "veneto": {
   "nome": "Veneto",
@@ -156,5 +202,6 @@
   ],
   "file": []
  },
- "_nota_escludi": "'escludi': pezzi di nome o indirizzo dei file da non leggere"
+ "_nota_escludi": "'escludi': pezzi di nome o indirizzo dei file da non leggere",
+ "_nota_ance": "Quando una regione sposta la pagina, l'elenco aggiornato dei link ufficiali è su https://ance.it/prezzari-regionali/"
 }
