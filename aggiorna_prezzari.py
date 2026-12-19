@@ -51,6 +51,9 @@ PROXY_ELENCHI = (
 )
 _proxy_per_host: dict[str, dict | None] = {}
 _proxy_elenco: list[str] = []
+_host_irraggiungibili: set[str] = set()
+MINUTI_PER_REGIONE = 30
+_scadenza_regione: list = [float("inf"), False]
 
 
 def _elenco_proxy() -> list[str]:
@@ -58,7 +61,8 @@ def _elenco_proxy() -> list[str]:
         for u in PROXY_ELENCHI:
             try:
                 for riga in requests.get(u, timeout=60).text.split():
-                    if "://" in riga:
+                    # solo proxy http e socks: il tunnel verso il sito resta HTTPS verificato end-to-end
+                    if "://" in riga and not riga.startswith("https://"):
                         _proxy_elenco.append(riga.strip().replace("socks5://", "socks5h://"))
             except requests.RequestException:
                 pass
@@ -69,6 +73,13 @@ def get(url: str, stream: bool = False, timeout: int = 120) -> requests.Response
     """GET diretto; se il sito rifiuta i server di GitHub (403, timeout) prova i proxy pubblici italiani.
     Il traffico resta HTTPS con verifica del certificato: il proxy fa solo da tunnel."""
     host = urlparse(url).netloc
+    if time.time() > _scadenza_regione[0]:
+        if not _scadenza_regione[1]:
+            print("  tempo per questa regione finito: il resto si riprova al prossimo giro", flush=True)
+            _scadenza_regione[1] = True
+        return None
+    if host in _host_irraggiungibili:
+        return None
     tentativi = [_proxy_per_host.get(host)] if host in _proxy_per_host else [None]
     for n in range(2):
         for prox in tentativi:
@@ -93,6 +104,8 @@ def get(url: str, stream: bool = False, timeout: int = 120) -> requests.Response
         except requests.RequestException:
             continue
     print(f"  non raggiungibile: {url}")
+    if host not in _proxy_per_host:
+        _host_irraggiungibili.add(host)  # né diretto né con i proxy: inutile riprovare in questo giro
     return None
 
 
@@ -769,6 +782,7 @@ def main() -> int:
 
 
 def aggiorna_regione(regione: str, cfg: dict, stato: dict) -> None:
+    _scadenza_regione[:] = [time.time() + MINUTI_PER_REGIONE * 60, False]  # un sito lento non blocca le altre regioni
     if True:
         print(f"== {cfg['nome']}", flush=True)
         try:
