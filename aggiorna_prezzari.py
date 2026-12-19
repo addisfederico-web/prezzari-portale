@@ -720,6 +720,18 @@ def riepilogo_casa(stato: dict) -> None:
 
 
 def scarica(c: dict, firma_prec: str = "") -> tuple[bytes | None, str, str]:
+    """Come _scarica, ma un download interrotto (tipico dei proxy pubblici lenti) si riprova due volte
+    e poi si salta il file, invece di fermare tutto il giro."""
+    for tentativo in range(3):
+        try:
+            return _scarica(c, firma_prec)
+        except (requests.RequestException, OSError) as e:
+            print(f"  download interrotto ({tentativo + 1}/3): {c['url']} ({type(e).__name__})", flush=True)
+    print(f"  saltato, si riprova al prossimo giro: {c['url']}")
+    return None, "", ""
+
+
+def _scarica(c: dict, firma_prec: str = "") -> tuple[bytes | None, str, str]:
     """Scarica un file. Se ETag, Last-Modified e dimensione sono uguali all'ultima volta non lo scarica
     (restituisce None e la firma): così i controlli settimanali leggono solo le intestazioni."""
     r = get(c["url"], stream=True, timeout=300)
@@ -748,13 +760,22 @@ def main() -> int:
     stato.setdefault("file", {})
     stato.setdefault("regioni", {})
     for regione in scelte:
-        cfg = fonti[regione]
+        try:
+            aggiorna_regione(regione, fonti[regione], stato)
+        except Exception as e:  # un errore in una regione non deve fermare le altre
+            print(f"  errore, regione saltata: {type(e).__name__}: {e}", flush=True)
+    riepilogo_casa(stato)
+    return 0
+
+
+def aggiorna_regione(regione: str, cfg: dict, stato: dict) -> None:
+    if True:
         print(f"== {cfg['nome']}", flush=True)
         try:
             candidati = trova_file(cfg)
         except Exception as e:
             print(f"  errore nella ricerca: {e}")
-            continue
+            return
         print(f"  {len(candidati)} file trovati")
         # 1) quali edizioni hanno file nuovi o cambiati (confronto dell'impronta del contenuto)
         letti: dict[str, tuple[bytes, str]] = {}
@@ -814,8 +835,6 @@ def main() -> int:
         stato["ultimo_controllo"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         STATO.parent.mkdir(parents=True, exist_ok=True)
         STATO.write_text(json.dumps(stato, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-    riepilogo_casa(stato)
-    return 0
 
 
 if __name__ == "__main__":
