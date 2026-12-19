@@ -123,13 +123,18 @@
   ],
   "file": [],
   "escludi": [
-   "tassonomia",
-   "Allegato D",
-   "Allegato E",
    "Allegato A_",
    "Allegato C",
+   "Allegato D",
+   "Allegato E",
+   "Allegato_A",
+   "Allegato_C",
    "DGR_",
-   "readspeaker"
+   "Premessa",
+   "Risorse Elementari",
+   "Risorse_Elementari",
+   "readspeaker",
+   "tassonomia"
   ],
   "_nota": "Il prezzario 2026 è in una cartella Google Drive linkata dalla pagina: si usa l'Allegato B (PDF)."
  },

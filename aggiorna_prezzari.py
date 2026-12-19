@@ -146,7 +146,8 @@ def e_file(href: str) -> bool:
     if RE_CONDIVISIONE.search(href.split("?")[0]):
         return True
     return h.endswith(ESTENSIONI) or "download" in href.lower() or "allegato.aspx" in href.lower() \
-        or "servebinary" in href.lower() or "serveblob" in href.lower() or "/documents/" in href.lower()
+        or "servebinary" in href.lower() or "serveblob" in href.lower() or "/documents/" in href.lower() \
+        or "fecore02.sto" in href.lower()  # albo online urbi (Molise): allegati delle delibere
 
 
 def file_da_ckan(c: dict) -> list[dict]:
@@ -230,6 +231,8 @@ def trova_file(cfg: dict) -> list[dict]:
             if not href.startswith("http"):
                 continue
             testo = " ".join(a.get_text(" ").split())
+            if len(testo) < 12 and a.get("title"):  # link «FILE» / «P7M» con il nome vero nel title (urbi)
+                testo = " ".join(a["title"].split())
             tl = (testo + " " + href).lower()
             if "drive.google.com/drive/folders/" in href:  # Puglia: il prezzario è in una cartella Google Drive
                 for f in file_cartella_drive(href):
@@ -598,6 +601,22 @@ def voci_da_testo(testo: str, nome: str) -> list[dict]:
     della voce madre."""
     # Molise: il prefisso dell'edizione sta in una colonna a parte («MOL26_   A02117a»): si riunisce al codice
     testo = re.sub(r"(?m)^(\s*[A-Z]{2,5}\d{2}_)\s+(?=[A-Z]\d{3,6}[a-z]?\b)", r"\1", testo)
+    # Valle d'Aosta: unità scritte «€/cad», «€/mq» e prezzo sulla riga sotto alla voce: si riportano sulla riga
+    # della voce, così la voce finisce con unità e prezzo come negli altri prezzari
+    testo = re.sub(r"€/\s*(?=[a-zA-Z])", "", testo)
+    linee = testo.splitlines()
+    unite: list[str] = []
+    for ln in linee:
+        solo_prezzo = re.fullmatch(rf"\s*(?:{UNITA})\s+\d{{1,3}}(?:\.\d{{3}})*,\d{{2,4}}(?:\s+[\d.,]+\s*%?)*\s*", ln, re.I)
+        if solo_prezzo:
+            j = len(unite) - 1
+            while j >= 0 and not unite[j].strip():
+                j -= 1
+            if j >= 0 and not RE_PREZZO_FINE.search(unite[j]) and len(unite) - j <= 3:
+                unite[j] = unite[j].rstrip() + "     " + ln.strip()
+                continue
+        unite.append(ln)
+    testo = "\n".join(unite)
     grezze = [r.strip() for r in testo.splitlines()]  # gli spazi lunghi separano le colonne
     righe = [" ".join(r.split()) for r in grezze]
     voci = []
@@ -683,6 +702,11 @@ def voci_da_testo(testo: str, nome: str) -> list[dict]:
         else:
             prima.append(r)
             del prima[:-6]  # solo le righe subito prima della voce
+    for v in voci:  # codice rimasto all'inizio della descrizione (es. «P21.A24.020 serie smaltata»)
+        if not v["codice"]:
+            m = re.match(r"(?:.*?\s)?([A-Z]{1,3}\d{1,3}\.[A-Z]\d{1,3}\.\d{3})\s+(.*)$", v["descrizione"])
+            if m:
+                v["codice"], v["descrizione"] = m.group(1), m.group(2)
     return voci
 
 
