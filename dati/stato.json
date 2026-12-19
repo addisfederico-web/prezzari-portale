@@ -286,6 +286,109 @@
    "sha256": "a0f3a626746192cf44bbc3cb885092729907ddd1cac17ec0edc63fd9c7e65a42",
    "voci": 24594
   },
+  "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20250701_Prezzario_FVG_2025_descrizioni_brevi.xlsx": {
+   "anno": 2025,
+   "firma": "|Mon, 30 Jun 2025 13:33:13 GMT|733395",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "db917b646b64d235797cffc842dd916218090c6c3bf6fda8e11ce989f03a60b5",
+   "voci": 953
+  },
+  "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20250701_Prezzario_FVG_2025_descrizioni_estese.csv": {
+   "anno": 2025,
+   "firma": "|Mon, 30 Jun 2025 13:33:13 GMT|2301047",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "c8f50f8ab2bd9aea74314e41862f2f68e621bdd7d728bca7c9394ac6856edbfc"
+  },
+  "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20250701_Prezzario_FVG_2025_descrizioni_estese.xlsx": {
+   "anno": 2025,
+   "firma": "|Mon, 30 Jun 2025 13:33:13 GMT|1158278",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "57041a61a2034d44ef7b1c616d5a827f5b4ff1d793a72c5ca54778fa1857c261",
+   "voci": 9120
+  },
+  "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260630_Prezzario_FVG_2026.1_descrizioni_brevi.xlsx": {
+   "anno": 2026,
+   "firma": "|Tue, 30 Jun 2026 14:43:29 GMT|741594",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "b6fbe64768b5e8db8a3b7d5ecb4f508a29dc099daea929e47b985ed7fa220143",
+   "voci": 977
+  },
+  "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260630_Prezzario_FVG_2026.1_descrizioni_estese.CSV": {
+   "anno": 2026,
+   "firma": "|Tue, 30 Jun 2026 14:43:29 GMT|2351278",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "5c1e0ade580330fed5838fb42b454b9702e7c603f2753c787192a1f27cb9fd63"
+  },
+  "https://www.regione.fvg.it/rafvg/cms/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260630_Prezzario_FVG_2026.1_descrizioni_estese.xlsx": {
+   "anno": 2026,
+   "firma": "|Tue, 30 Jun 2026 14:43:30 GMT|1169241",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "e8178b25544ebe757564dc919032c132be97bae538783c48ea384b158b0a1af8",
+   "voci": 977
+  },
+  "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA49/allegati/02012025_LR_13_2024_art_5_commi_41_45.pdf": {
+   "anno": 2025,
+   "firma": "W/\"244267-1736181975000\"|Mon, 06 Jan 2025 16:46:15 GMT|244267",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "ee6c92ef37585ad4e2bfaf22aca7e0b8e50246702283bbf9970cc0f2b131ccae"
+  },
+  "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA49/allegati/20260119_Elenco_comuni_finanziati_2025.pdf": {
+   "anno": 2025,
+   "firma": "W/\"46210-1770893558000\"|Thu, 12 Feb 2026 10:52:38 GMT|46210",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "dd167383a6b58f5a7766bbf0d18b6edfd3197a5dc7a5069d1da6461e59251bae"
+  },
+  "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA49/allegati/20261105_ELENCO_FINANZIAMENTI_2026_2.pdf": {
+   "anno": 2026,
+   "firma": "W/\"21277-1794570844000\"|Fri, 13 Nov 2026 11:54:04 GMT|21277",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "a59f027fcf114a704416b4f44a40570c7f7b58a78ea6ca63fae9260b3995f2a7"
+  },
+  "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20250701_Prezzario_FVG_2025.pdf": {
+   "anno": 2025,
+   "firma": "W/\"16794885-1751295081000\"|Mon, 30 Jun 2025 14:51:21 GMT|16794885",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "2a9ba75fbacc4d9984b9945363230461399484c0cd7f640b0f6bc782e651cbd2"
+  },
+  "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20250701_Prezzario_FVG_2025.zip": {
+   "anno": 2025,
+   "firma": "W/\"660838-1751371898000\"|Tue, 01 Jul 2025 12:11:38 GMT|660838",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "e9bec2413d427fe43e41b9b1eb47fd65320ae0d574c00d39ea27696cc2abef41"
+  },
+  "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260630_Decreto_35294_2026_prezzario_edizione_2026_correzione_errori_materiali.pdf": {
+   "anno": 2026,
+   "firma": "W/\"352742-1782851105000\"|Tue, 30 Jun 2026 20:25:05 GMT|352742",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "59d8642657cabe3988a8b543919e702eed79ef779f264a6adb0b5502f0bd8fd3"
+  },
+  "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260630_Prezzario_FVG_2026_xml.zip": {
+   "anno": 2026,
+   "firma": "W/\"670546-1782849582000\"|Tue, 30 Jun 2026 19:59:42 GMT|670546",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "c4c8c90d157b630a63392d624cae3901f2b4b5b772b599985b632b5c1974f562",
+   "voci": 9183
+  },
+  "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/infrastrutture-lavori-pubblici/lavori-pubblici/FOGLIA7/allegati/20260806_Prezzario_Regionale_dei_lavori_Pubblici_FVG_2026.pdf": {
+   "anno": 2026,
+   "firma": "W/\"18571123-1786028989000\"|Thu, 06 Aug 2026 15:09:49 GMT|18571123",
+   "letto": "2026-12-19",
+   "regione": "friuli_venezia_giulia",
+   "sha256": "907432bf609a85d699c81cb206148e356c7af12dea90cb4efa04c523c5f8be1a"
+  },
   "https://www.regione.lazio.it/sites/default/files/2022-04/Tariffa%20dei%20prezzi%202012.pdf": {
    "anno": 2022,
    "firma": "\"6401c46a-44591e\"|Fri, 03 Mar 2023 09:56:58 GMT|4479262",
@@ -482,6 +585,19 @@
    },
    "edizione_corrente": 2026
   },
+  "friuli_venezia_giulia": {
+   "2025": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 9120
+   },
+   "2026": {
+    "aggiornato": "2026-12-19",
+    "lettore": 4,
+    "voci": 9183
+   },
+   "edizione_corrente": 2026
+  },
   "lazio": {
    "2022": {
     "aggiornato": "2026-12-19",
@@ -556,5 +672,5 @@
    "edizione_corrente": 2026
   }
  },
- "ultimo_controllo": "2026-12-19T08:33:08+00:00"
+ "ultimo_controllo": "2026-12-19T12:39:58+00:00"
 }
