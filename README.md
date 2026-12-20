@@ -27,7 +27,7 @@ I prezzari valgono per le **opere pubbliche**: comprendono spese generali e util
 3. Se un'edizione è pubblicata in più formati legge il migliore (Excel, poi XML, CSV, PDF) e passa al successivo solo se il primo dà poche voci. Excel, ODS e CSV: cerca l'intestazione delle colonne (anche dopo pagine di indice). XML: formato SIX (`six.xsd`, usato da molte regioni) o generico. PDF con `pdftotext`: voci a colonne (codice, descrizione, unità, prezzo, anche con altre colonne dopo il prezzo e codici spezzati su più righe) o a schede ("Codice regionale", "Voce", "Articolo", "Prezzo"). I PDF senza testo (scansioni) vengono saltati.
 4. Quando un'edizione ha un file nuovo, la rilegge intera e riscrive i suoi CSV. Nella repo non restano i file originali.
 
-I siti che rifiutano i server di GitHub vengono raggiunti tramite proxy pubblici italiani: il traffico resta HTTPS con verifica del certificato.
+Ogni sito si legge tramite proxy pubblici italiani (elenchi di proxifly, proxyscrape, solproxy, ProxyGenerator e xyzs996, in `proxy_it.py`, come in notizie-portale), e direttamente solo se nessun proxy risponde: il traffico resta HTTPS con verifica del certificato. Un rifiuto esplicito del sito (403, 429) non si aggira cambiando proxy.
 
 Se una regione sposta la pagina, basta correggere l'indirizzo in `fonti.json`. In `stato.json` i file con `voci: 0` sono quelli che il lettore non è riuscito a leggere.
 

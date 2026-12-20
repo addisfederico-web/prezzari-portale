@@ -25,6 +25,8 @@ from urllib.parse import unquote, urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+import proxy_it
+
 BASE = Path(__file__).resolve().parent
 DATI = BASE / "dati"
 STATO = DATI / "stato.json"
@@ -44,34 +46,14 @@ HEADERS = {"User-Agent": "Mozilla/5.0"}
 S = requests.Session()
 S.headers.update(HEADERS)
 
-PROXY_ELENCHI = (
-    "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/IT/data.txt",
-    "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
-    "&format=text&country=it&timeout=10000",
-)
-_proxy_per_host: dict[str, dict | None] = {}
-_proxy_elenco: list[str] = []
 _host_irraggiungibili: set[str] = set()
 MINUTI_PER_REGIONE = 30
 _scadenza_regione: list = [float("inf"), False]
 
 
-def _elenco_proxy() -> list[str]:
-    if not _proxy_elenco:
-        for u in PROXY_ELENCHI:
-            try:
-                for riga in requests.get(u, timeout=60).text.split():
-                    # solo proxy http e socks: il tunnel verso il sito resta HTTPS verificato end-to-end
-                    if "://" in riga and not riga.startswith("https://"):
-                        _proxy_elenco.append(riga.strip().replace("socks5://", "socks5h://"))
-            except requests.RequestException:
-                pass
-    return _proxy_elenco[:60]
-
-
 def get(url: str, stream: bool = False, timeout: int = 120) -> requests.Response | None:
-    """GET diretto; se il sito rifiuta i server di GitHub (403, timeout) prova i proxy pubblici italiani.
-    Il traffico resta HTTPS con verifica del certificato: il proxy fa solo da tunnel."""
+    """GET tramite i proxy pubblici italiani (proxy_it.py, come in notizie-portale); direttamente solo se nessun
+    proxy risponde. Il traffico resta HTTPS con verifica del certificato: il proxy fa solo da tunnel."""
     host = urlparse(url).netloc
     if time.time() > _scadenza_regione[0]:
         if not _scadenza_regione[1]:
@@ -80,32 +62,24 @@ def get(url: str, stream: bool = False, timeout: int = 120) -> requests.Response
         return None
     if host in _host_irraggiungibili:
         return None
-    tentativi = [_proxy_per_host.get(host)] if host in _proxy_per_host else [None]
     for n in range(2):
-        for prox in tentativi:
-            try:
-                r = S.get(url, timeout=timeout, stream=stream, proxies=prox or {}, allow_redirects=True)
-                if r.status_code == 200:
-                    _proxy_per_host[host] = prox
-                    return r
-                if r.status_code == 404:
-                    return None
-            except requests.RequestException:
-                pass
-        time.sleep(3)
-    for p in _elenco_proxy():
-        prox = {"http": p, "https": p}
         try:
-            r = S.get(url, timeout=(8, 60), stream=stream, proxies=prox)
+            r = proxy_it.get_o_diretto(S, url, timeout_proxy=(8, 60), timeout=timeout, stream=stream,
+                                       allow_redirects=True)
+        except requests.RequestException as e:
+            print(f"  {host}: {str(e)[:120]}")
+            r = None
+        if r is not None:
             if r.status_code == 200:
-                print(f"  {host}: uso il proxy {p}")
-                _proxy_per_host[host] = prox
                 return r
-        except requests.RequestException:
-            continue
+            if r.status_code in (404, 410):
+                return None
+            # rifiuto esplicito del sito (403, 429...): non si aggira cambiando proxy
+            print(f"  risposta {r.status_code} da {url}")
+            return None
+        time.sleep(3)
     print(f"  non raggiungibile: {url}")
-    if host not in _proxy_per_host:
-        _host_irraggiungibili.add(host)  # né diretto né con i proxy: inutile riprovare in questo giro
+    _host_irraggiungibili.add(host)  # né con i proxy né diretto: inutile riprovare in questo giro
     return None
 
 
