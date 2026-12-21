@@ -97,6 +97,27 @@
    "sha256": "ce3c71e8a1ffe8e0ab2f289b5232da6a46cf0c5171685d21312b79b4cac5e40d",
    "voci": 12473
   },
+  "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/2be20696-0c91-4092-ba94-95d3d1acf5b6/2025-ambito-regionale-xml.zip": {
+   "anno": 2025,
+   "firma": "W/\"0\"||2445109",
+   "letto": "2026-12-21",
+   "regione": "sardegna",
+   "sha256": "cbd35fbf0403d264670e694efb214f13b831cc90fdb41ab6c8dccbd9daf98495"
+  },
+  "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/2c10a1f9-1835-4459-8aeb-b04b8b0f74bf/2026-ambito-regionale-pdf.zip": {
+   "anno": 2026,
+   "firma": "W/\"0\"||64694305",
+   "letto": "2026-12-21",
+   "regione": "sardegna",
+   "sha256": "9fbaff6040185b72dea33b22925cdef7e93fac76f179f5be8773b474d30e0a8d"
+  },
+  "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/41342342-7fed-4628-b7f7-40cd3fd78cc0/2025-ambito-regionale-csv.zip": {
+   "anno": 2025,
+   "firma": "W/\"0\"||2949991",
+   "letto": "2026-12-21",
+   "regione": "sardegna",
+   "sha256": "e9f11662fb9e5763b9460af445b124594298adc7e56f1b87144afaa447ed2f5a"
+  },
   "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/74f9bfe5-39d0-49d2-bec8-f21a89eda91b/determinazione-ser-n.-44012-del-17-ottobre-2024.pdf": {
    "anno": 2024,
    "firma": "W/\"0\"||195088",
@@ -120,6 +141,27 @@
    "regione": "sardegna",
    "sha256": "ba2b4eea3c892039d5bd925cc9cf17b2836ca693e9e465eea1140953317f4175",
    "voci": 14326
+  },
+  "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/9d6de36b-adcc-418f-959b-b1d7e77cfcbd/2026-ambito-regionale-csv.zip": {
+   "anno": 2026,
+   "firma": "W/\"0\"||2875599",
+   "letto": "2026-12-21",
+   "regione": "sardegna",
+   "sha256": "ba98c19291dd6639bbeab5ee3c12839a31219792457cac519edf5a04131c6bf5"
+  },
+  "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/b30858de-34be-48a3-8eff-ad112a9ba608/2025-ambito-regionale-pdf.zip": {
+   "anno": 2025,
+   "firma": "W/\"0\"||64321866",
+   "letto": "2026-12-21",
+   "regione": "sardegna",
+   "sha256": "6643e6bbeae921dcef4c375a4e3115393722af47594ebff050548601e824a4c7"
+  },
+  "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/d8d353f6-e461-49ae-9565-6c6ee138e7bf/2026-ambito-regionale-xml.zip": {
+   "anno": 2026,
+   "firma": "W/\"0\"||2360299",
+   "letto": "2026-12-21",
+   "regione": "sardegna",
+   "sha256": "898615907cabc6772f5d6c11b7ee515628c10c0c1dff11703759b669aff3a164"
   },
   "https://cmsras.regione.sardegna.it/api/assets/redazionaleras/f9309506-1bc2-4cc7-8dbf-d215a2b4407f/nota-alle-ditte-prot.-54078-del-051224-1-.pdf": {
    "anno": 2024,
@@ -192,6 +234,14 @@
    "regione": "lazio",
    "sha256": "c84cb42985e424b1615cf568fc76c8790d0ad1047dad6b3f5d110e2fc1c7732a",
    "voci": 11522
+  },
+  "https://regione.lazio.it/sites/default/files/2023-05/Tariffa_2023_formato_open_DATA%20%281%29.zip": {
+   "anno": 2023,
+   "firma": "\"645cdcd4-8ddf0\"|Thu, 11 May 2023 12:17:24 GMT|581104",
+   "letto": "2026-12-21",
+   "regione": "lazio",
+   "sha256": "7a84f5b2b87caf8b9c50180961f9b772421e307aa26605ec0db0f9d14fc6dd95",
+   "voci": 2589
   },
   "https://sharing.regione.veneto.it/index.php/s/CybtDyTWDFrWogk/download": {
    "anno": 2024,
@@ -298,7 +348,7 @@
   },
   "https://territorio.regione.emilia-romagna.it/osservatorio/elenco_regionale_prezzi/prezzario-2026/export-prezzario-da-alice-oopp_2026.xml/@@download/file": {
    "anno": 2026,
-   "firma": "|Thu, 04 Jun 2026 08:43:17 GMT|0",
+   "firma": "|Thu, 04 Jun 2026 08:43:17 GMT|1406408",
    "letto": "2026-12-19",
    "regione": "emilia_romagna",
    "sha256": "dc3e2b6f20accd8100d2619c8972de1a8e510129426f8678fc7428802f491777"
@@ -328,8 +378,8 @@
   },
   "https://www.lavoro.gov.it/documenti-e-norme/normativa/dd-n60-del-13112023.pdf": {
    "anno": 2023,
-   "firma": "|Fri, 18 Dec 2026 22:51:07 GMT|0",
-   "letto": "2026-12-18",
+   "firma": "|Mon, 21 Dec 2026 07:10:03 GMT|0",
+   "letto": "2026-12-21",
    "regione": "piemonte",
    "sha256": "c622a65887406b407160ed6fec488a442c5b027dfeb7e98dfcb5f7bcef82fa71",
    "voci": 0
@@ -476,6 +526,14 @@
    "sha256": "045f37865a72b0931cdb4345eeaef7e0da982e6bfdf4850822fd45d11b2920f2",
    "voci": 9359
   },
+  "https://www.regione.lazio.it/sites/default/files/2022-04/Tariffa-dei-prezzi-2022.pdf": {
+   "anno": 2022,
+   "firma": "\"6401c46a-a9e7a3\"|Fri, 03 Mar 2023 09:56:58 GMT|11134883",
+   "letto": "2026-12-21",
+   "regione": "lazio",
+   "sha256": "c84cb42985e424b1615cf568fc76c8790d0ad1047dad6b3f5d110e2fc1c7732a",
+   "voci": 11522
+  },
   "https://www.regione.lazio.it/sites/default/files/2022-04/Tariffe%20dei%20prezzi%202007.pdf": {
    "anno": 2022,
    "firma": "\"6401c46a-32e5d4\"|Fri, 03 Mar 2023 09:56:58 GMT|3335636",
@@ -596,6 +654,48 @@
    "sha256": "e8c25eac9bb16f804ffd21b92eec264636e298959c5ec0ce99415b6c031daef8",
    "voci": 2608
   },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/2026_Sett%20Merc_Lavorazioni.pdf": {
+   "anno": 2026,
+   "firma": "\"0x8DED106C660D414\"|Tue, 23 Jun 2026 09:06:56 GMT|26054571",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "013f817687f4e09b66fb154ca3d5110872bc67db47e81d1a77f4d17417160426"
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/2026_Sett%20Merc_Risorse.pdf": {
+   "anno": 2026,
+   "firma": "\"0x8DED106DC474BA1\"|Tue, 23 Jun 2026 09:07:32 GMT|14884664",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "c5d602a59558a6170afae13e81345d0056efdfb771670f95351c4ab25bcc22ee"
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/Criteri%20di%20misurazione%20e%20specifiche%20tecniche.pdf": {
+   "anno": 2026,
+   "firma": "\"0x8DEA9ED133D4321\"|Mon, 04 May 2026 14:54:42 GMT|9260222",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "e5ad7eda482eb8a15a8714732056697dbea0cbf033049512d6d3905dc84f6506"
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegati-2026/DGR%20XII%206071%20del%2027%2004%202026.pdf": {
+   "anno": 2026,
+   "firma": "\"0x8DEA9E72DBBE7EB\"|Mon, 04 May 2026 14:12:30 GMT|200862",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "01d0d827c4105704984a3235f9890e9117a75e2f42bf2b1e55f084f7e2272981"
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/Edizione%202026%20-%20DGR%20+allegati.zip": {
+   "anno": 2026,
+   "firma": "\"0x8DEBC01A7DE767C\"|Wed, 27 May 2026 15:07:23 GMT|208221828",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "78b1fca8fe029c2233e5df138d48e65e236ed853adc98adb0b52b943554d52fb"
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/F)%20Parte%204%20-%20Elenco%20prezzi%20-%20Precedente%20struttura.pdf": {
+   "anno": 2026,
+   "firma": "\"0x8DEBC01A2CE44ED\"|Wed, 27 May 2026 15:07:14 GMT|2716380",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "f37243db35c7801e426b72ef91f3ca476aea5ac58e2de86362e61685b5b5ccd8"
+  },
   "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/Prezzario_2026_LOM261_XLS.zip": {
    "anno": 2026,
    "firma": "\"0x8DEBC01A737F4FF\"|Wed, 27 May 2026 15:07:21 GMT|22049951",
@@ -603,6 +703,34 @@
    "regione": "lombardia",
    "sha256": "b7cf36e5cfd99d82834a12459b3b8b8d275e1e940d66474af793bd7e6e8e0521",
    "voci": 42575
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-27-05/Prezzario_2026_LOM261_XML.zip": {
+   "anno": 2026,
+   "firma": "\"0x8DEBC01A76C8591\"|Wed, 27 May 2026 15:07:22 GMT|4063370",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "fd5b6f26a9b2c8d00722a01550adf99ac1be80d7f5b30d41b4a3ec6467fcb44d"
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-1-elenco-prezzi-civile-urbanizzazione-difesa-suolo-agroforestale.pdf": {
+   "anno": 2026,
+   "firma": "\"0x8DEAF60C2572033\"|Mon, 11 May 2026 13:25:24 GMT|9721543",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "04e34280fc5f65c5d21a4059dd52fdd211e6373942198922c1e2e48afa726a87"
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-2-elenco-prezzi-impianti-meccanici-elettrici-elettrotecnici-idraulici-e-antincendi.pdf": {
+   "anno": 2026,
+   "firma": "\"0x8DEAF60BF9C705D\"|Mon, 11 May 2026 13:25:19 GMT|13638440",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "1e7e093fa9e804a1134a904136a48aefeeba99d0ec974ad377941618d5c7a294"
+  },
+  "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/allegato-2026-unico/allegati-corretti/all-parte-3-elenco-prezzi-risorse-elementari-umane-materiali-strumentali-e-produttive-tecnologiche.pdf": {
+   "anno": 2026,
+   "firma": "\"0x8DEAF60B77E003A\"|Mon, 11 May 2026 13:25:06 GMT|13129656",
+   "letto": "2026-12-21",
+   "regione": "lombardia",
+   "sha256": "73a46d2a604f882e73a037628a1a356dc8291f82230bbb1042efb2a0a3b43fb0"
   },
   "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 4.xlsx": {
    "anno": 2026,
@@ -615,7 +743,7 @@
   "https://www.regione.piemonte.it/web/media/40851/download": {
    "anno": 2023,
    "firma": "|Thu, 21 Mar 2024 10:19:38 GMT|167797",
-   "letto": "2026-12-18",
+   "letto": "2026-12-21",
    "regione": "piemonte",
    "sha256": "4fe15b2fd6d57e3b12b83fe69abebd7c4255f61eef99a7ff91ee6817c486f9f1",
    "voci": 0
@@ -623,7 +751,7 @@
   "https://www.regione.piemonte.it/web/media/40854/download": {
    "anno": 2022,
    "firma": "|Thu, 21 Mar 2024 10:21:38 GMT|6105179",
-   "letto": "2026-12-18",
+   "letto": "2026-12-21",
    "regione": "piemonte",
    "sha256": "d51dfe371b8433baa1ebf0bbda297a767e44a3a206c08624e6dae33e1e3882e1",
    "voci": 0
@@ -846,12 +974,12 @@
   },
   "lazio": {
    "2022": {
-    "aggiornato": "2026-12-19",
+    "aggiornato": "2026-12-21",
     "lettore": 4,
     "voci": 39280
    },
    "2023": {
-    "aggiornato": "2026-12-19",
+    "aggiornato": "2026-12-21",
     "lettore": 4,
     "voci": 15173
    },
@@ -872,7 +1000,7 @@
     "voci": 2607
    },
    "2026": {
-    "aggiornato": "2026-12-19",
+    "aggiornato": "2026-12-21",
     "lettore": 4,
     "voci": 42574
    },
@@ -901,12 +1029,12 @@
   },
   "sardegna": {
    "2025": {
-    "aggiornato": "2026-12-19",
+    "aggiornato": "2026-12-21",
     "lettore": 4,
     "voci": 14326
    },
    "2026": {
-    "aggiornato": "2026-12-19",
+    "aggiornato": "2026-12-21",
     "lettore": 4,
     "voci": 14693
    },
@@ -981,5 +1109,5 @@
    "edizione_corrente": 2026
   }
  },
- "ultimo_controllo": "2026-12-19T20:08:55+00:00"
+ "ultimo_controllo": "2026-12-21T07:19:19+00:00"
 }
