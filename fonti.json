@@ -75,7 +75,11 @@
   "pagine": [
    "https://www.regione.liguria.it/homepage-urbanistica-e-territorio/cosa-cerchi/appalti-pubblici/prezzario.html"
   ],
-  "file": []
+  "file": [],
+  "file_modello": [
+   "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/{anno}/Prezzario_{anno}.xls"
+  ],
+  "_nota": "Il prezzario sta nel portale Appalti Liguria (pagina a frame/JavaScript), ma i file hanno un indirizzo fisso per anno: /upload/prezzarioDTS/docs/<anno>/Prezzario_<anno>.xls. Un anno non ancora pubblicato dà 404 e si salta."
  },
  "lombardia": {
   "nome": "Lombardia",
@@ -89,10 +93,12 @@
  },
  "marche": {
   "nome": "Marche",
-  "pagine": [
-   "https://www.regione.marche.it/Regione-Utile/Edilizia-e-Lavori-Pubblici/Prezzario-regionale-lavori-pubblici"
+  "pagine": [],
+  "file": [
+   "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File%204.xlsx",
+   "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2025/FILE_2025.zip"
   ],
-  "file": []
+  "_nota": "Le pagine del sito (DotNetNuke) hanno un controllo anti-bot, ma i file in /portals/0/ITE/PREZZARIO/<anno>/ si scaricano direttamente. Indirizzi presi dalla pagina «Prezzario regionale lavori pubblici» il 21/12/2026: ogni anno controllare il nome del file Excel nuovo (2026: File 4.xlsx)."
  },
  "molise": {
   "nome": "Molise",

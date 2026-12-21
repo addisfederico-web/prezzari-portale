@@ -176,6 +176,10 @@ def trova_file(cfg: dict) -> list[dict]:
     trovati: dict[str, dict] = {}
     for u in cfg.get("file", []):
         trovati[u] = {"url": u, "testo": Path(urlparse(u).path).name, "anno": anno_in(u)}
+    for modello in cfg.get("file_modello", []):  # indirizzi con l'anno dentro (Liguria): anno prossimo, in corso, scorso
+        for anno in (OGGI.year + 1, OGGI.year, OGGI.year - 1):
+            u = modello.format(anno=anno)
+            trovati[u] = {"url": u, "testo": Path(urlparse(u).path).name, "anno": anno}
     if cfg.get("ckan"):
         for f in file_da_ckan(cfg["ckan"]):
             trovati.setdefault(f["url"], f)
@@ -253,7 +257,7 @@ def numero(v) -> float | None:
         return None
     if isinstance(v, (int, float)):
         return float(v)
-    t = str(v).strip().replace("€", "").replace("\u00a0", " ").strip()
+    t = re.sub(r"(?i)\s*(euro|eur)\.?$", "", str(v).strip().replace("€", "").replace("\u00a0", " ")).strip()
     if not t or not RE_PREZZO.match(t.replace(" ", "")) and not re.match(r"^-?[\d.,]+$", t):
         return None
     t = t.replace(" ", "")
@@ -277,7 +281,15 @@ CHIAVI = {
 
 
 def _colonne(intest: list[str]) -> dict[str, int] | None:
-    low = [" ".join(str(c or "").split()).lower() for c in intest]
+    def pulisci(c) -> str:
+        t = str(c or "").replace("_x000D_", " ").replace("_x000A_", " ")  # a capo salvati come testo (Marche)
+        t = " ".join(t.split())
+        # «D E S C R I Z I O N E   D E L L A …»: lettere spaziate
+        if re.fullmatch(r"(?:\S ){3,}\S.*", t) and sum(len(w) == 1 for w in t.split()) > len(t.split()) * 0.7:
+            t = re.sub(r"(?<=\S) (?=\S(?: |$))", "", t)
+        return t.lower()
+
+    low = [pulisci(c) for c in intest]
     pos: dict[str, int] = {}
 
     def cerca(campo, chiavi, esclusi=()):
@@ -295,6 +307,10 @@ def _colonne(intest: list[str]) -> dict[str, int] | None:
     cerca("unita", CHIAVI["unita"])
     cerca("descrizione", CHIAVI["descrizione"] + ("articolo", "voce"))
     cerca("capitolo", ("sottocapitolo", "capitolo", "categoria"))
+    if "descrizione" in pos and low[pos["descrizione"]] == "descrizione breve":  # Liguria: breve + estesa
+        altra = [n for n, c in enumerate(low) if c == "descrizione" and n not in pos.values()]
+        if altra:
+            pos["descrizione2"] = altra[0]
     if low[pos.get("descrizione", -1)] in ("articolo", "sottovoce") if "descrizione" in pos else False:
         cerca("voce", ("voce",))  # Toscana: «Voce» (testo principale) + «Articolo» (variante)
     if "descrizione" in pos and "prezzo" in pos:
@@ -319,6 +335,9 @@ def da_tabella(righe, origine: str) -> list[dict]:
             j = pos.get(campo)
             return r[j] if j is not None and j < len(r) else None
         desc = " ".join(str(cella("descrizione") or "").split())
+        if "descrizione2" in pos and cella("descrizione2"):
+            d2 = " ".join(str(cella("descrizione2")).split())
+            desc = f"{desc} - {d2}" if desc and d2 not in desc else (desc or d2)
         if "voce" in pos and cella("voce"):
             voce = " ".join(str(cella("voce")).split())
             desc = f"{voce} - {desc}" if desc and desc not in voce else voce

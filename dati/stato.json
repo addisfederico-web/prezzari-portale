@@ -638,14 +638,6 @@
    "sha256": "f6bcca7f43ebaa1901f3da58f9ae9c325d0a9b08f24a96eada6eac94cd8b15f4",
    "voci": 938
   },
-  "https://www.regione.liguria.it/components/com_publiccompetitions/includes/download.php?id=66486:prezzario-appalti-pubblici.pdf": {
-   "anno": 2024,
-   "firma": "|Mon, 22 Jan 2024 15:43:16 GMT|0",
-   "letto": "2026-12-19",
-   "regione": "liguria",
-   "sha256": "fa62a769eb8bedf84a761b333b25ef50a535cab305e4140c19ead625d0d36cae",
-   "voci": 9402
-  },
   "https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/09-infrastrutture-trasporti-e-mobilità/01-acquisti-e-contratti-pubblici/02-prezzario-regionale-dei-lavori-pubblici/02-prezzario-regionale-dei-lavori-pubblici-infr/allegati/Prezzario-Regionale-lavori-pubblici-edizione-2025.1.zip": {
    "anno": 2025,
    "firma": "\"0x8DEB0E86652B53F\"|Wed, 13 May 2026 12:08:52 GMT|184645152",
@@ -731,14 +723,6 @@
    "letto": "2026-12-21",
    "regione": "lombardia",
    "sha256": "73a46d2a604f882e73a037628a1a356dc8291f82230bbb1042efb2a0a3b43fb0"
-  },
-  "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File 4.xlsx": {
-   "anno": 2026,
-   "firma": "\"37df4bdd509dd1:0\"|Wed, 01 Jul 2026 11:58:00 GMT|0",
-   "letto": "2026-12-19",
-   "regione": "marche",
-   "sha256": "148e55cf620f754047e461986918646bc91975563f8827cc6ebc7c19caabf9a4",
-   "voci": 0
   },
   "https://www.regione.piemonte.it/web/media/40851/download": {
    "anno": 2023,
@@ -984,14 +968,6 @@
     "voci": 15173
    },
    "edizione_corrente": 2023
-  },
-  "liguria": {
-   "2024": {
-    "aggiornato": "2026-12-19",
-    "lettore": 4,
-    "voci": 9402
-   },
-   "edizione_corrente": 2024
   },
   "lombardia": {
    "2025": {
