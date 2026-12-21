@@ -65,6 +65,14 @@
    "regione": "trento",
    "sha256": "cb4b5c2611e1c16ae0e3552deda981a6e210d20330a437e02a59a86216ec4bab"
   },
+  "https://appaltiliguria.regione.liguria.it/upload/prezzarioDTS/docs/2026/Prezzario_2026.xls": {
+   "anno": 2026,
+   "firma": "|Tue, 10 Feb 2026 16:17:18 GMT|4014080",
+   "letto": "2026-12-21",
+   "regione": "liguria",
+   "sha256": "9392fecea8a9420f25849b19fa202471560159dfd6bd4ea11b8455c3f8b28d9d",
+   "voci": 10257
+  },
   "https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/files/bollettini/2026-08-03/all-prezzario-impianti-elettrici-regione-abruzzo-2026.pdf": {
    "anno": 2026,
    "firma": "\"35b7df-65826e77ff462\"|Mon, 03 Aug 2026 16:19:36 GMT|3520479",
@@ -724,6 +732,14 @@
    "regione": "lombardia",
    "sha256": "73a46d2a604f882e73a037628a1a356dc8291f82230bbb1042efb2a0a3b43fb0"
   },
+  "https://www.regione.marche.it/portals/0/ITE/PREZZARIO/2026/File%204.xlsx": {
+   "anno": 2026,
+   "firma": "\"37df4bdd509dd1:0\"|Wed, 01 Jul 2026 11:58:00 GMT|0",
+   "letto": "2026-12-21",
+   "regione": "marche",
+   "sha256": "148e55cf620f754047e461986918646bc91975563f8827cc6ebc7c19caabf9a4",
+   "voci": 18542
+  },
   "https://www.regione.piemonte.it/web/media/40851/download": {
    "anno": 2023,
    "firma": "|Thu, 21 Mar 2024 10:19:38 GMT|167797",
@@ -969,6 +985,14 @@
    },
    "edizione_corrente": 2023
   },
+  "liguria": {
+   "2026": {
+    "aggiornato": "2026-12-21",
+    "lettore": 4,
+    "voci": 10257
+   },
+   "edizione_corrente": 2026
+  },
   "lombardia": {
    "2025": {
     "aggiornato": "2026-12-19",
@@ -979,6 +1003,14 @@
     "aggiornato": "2026-12-21",
     "lettore": 4,
     "voci": 42574
+   },
+   "edizione_corrente": 2026
+  },
+  "marche": {
+   "2026": {
+    "aggiornato": "2026-12-21",
+    "lettore": 4,
+    "voci": 18542
    },
    "edizione_corrente": 2026
   },
@@ -1085,5 +1117,5 @@
    "edizione_corrente": 2026
   }
  },
- "ultimo_controllo": "2026-12-21T07:19:19+00:00"
+ "ultimo_controllo": "2026-12-21T17:08:10+00:00"
 }
